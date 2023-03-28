@@ -60,7 +60,7 @@ Sueuf_Length_In_Bytes(const byte * Sueuf_String)
 			// previous byte is last byte of multibyte symbol sequence.
 			// That means current zero byte is null-terminating character.
 
-			if (Previous_Byte & 0x80 == 0)
+			if ((Previous_Byte & 0x80) == 0)
 			{
 				break;
 			}
@@ -88,6 +88,75 @@ Sueuf_Length_In_Bytes(const byte * Sueuf_String)
 extern "C"
 uint
 Sueuf_Length_In_Symbols(const byte * Sueuf_String)
+{
+	const byte * Current_Pointer = Sueuf_String;
+
+	byte Current_Byte = *Current_Pointer;
+
+
+
+
+	// If first byte of Sueuf string is 0 - that is null-terminating character
+
+	if (Current_Byte == 0)
+	{
+		return 0;
+	}
+
+
+
+
+	// Move to the second byte
+
+	Current_Pointer++;
+
+
+
+
+	while (true)
+	{
+		Current_Byte = *Current_Pointer;
+
+		// If current byte is 0 -
+		// it can be last zero byte of multibyte symbol sequence
+		// or it can be null-terminating character
+
+		if (Current_Byte == 0)
+		{
+			byte Previous_Byte = *(Current_Pointer - 1);
+
+			// If highest bit of previous byte is 0 -
+			// previous byte is last byte of multibyte symbol sequence.
+			// That means current zero byte is null-terminating character.
+
+			if ((Previous_Byte & 0x80) == 0)
+			{
+				break;
+			}
+		}
+
+
+
+
+		// Move to the next byte
+
+		Current_Pointer++;
+	}
+
+
+
+
+	uint Length = (Current_Pointer - Sueuf_String);
+
+	return Length;
+}
+
+
+
+
+extern "C"
+uint
+Sueuf_Length_In_Symbols_Prev(const byte * Sueuf_String)
 {
 	uint Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
 
