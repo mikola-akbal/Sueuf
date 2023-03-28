@@ -11,41 +11,45 @@
 
 /*	SUEUF - Simple Unique Extensible Unicode Format:
 
-	Every not-last byte in a symbol has highest bit set to 1; in the last byte it is set to 0:
+	Every non-last byte in a symbol sequence has highest bit set to 1; in the last byte it is set to 0:
 
 	| 1xxxxxxx | 1xxxxxxx | ... | 1xxxxxxx | 0xxxxxxx |
 
-	It can be extended to any length of symbols. In this realization 32-bit unsigned integer is used to operate
-	with symbol code. In a future it can be extended to integer of bigger length.
+	There is no limit on symbol sequence length. In this realization 32-bit unsigned integer is used to operate
+	with symbol code. In a future it can be extended to 64-bit integer or longer.
 
-	Network byte order: high-order byte is in a first cell of memory.
+	Network byte order: highest byte is in the first cell of memory.
 
-	Payload (7 bits "xxxxxxx") of first byte in sequence MUST be always non-zero.
+	Payload (7 bits "xxxxxxx") of first byte in sequence MUST always be non-zero.
 
-	This encoding is equal to ASCII for symbols with code length up to 7 bits - like UTF-8.
+	This encoding is equal to ASCII for symbols with code length up to 7 bits - UTF-8 has the same.
 
 	In comparison with UTF-8:
-		1) it is more economic even for two-bytes symbols (14 bits of payload instead 11);
-		2) algorithm is simple;
-		3) it can be extended without any problems of compatibility with already written strings.
 
-	null-termination of SUEUF string does the same single null byte.
+		1) SUEUF is more economic even for two-bytes symbols (14 bits of payload instead 11 in UTF-8);
+
+		2) SUEUF algorithm is simple;
+
+		3) SUEUF symbols can be extended without any problems of compatibility with already written strings.
+		   There is no need of creating new encoding when space of UTF-8 will be out.
+
+	null-termination of SUEUF string does the same single zero byte.
 
 	Checking for null-termination is a little bit more complicated. Single zero byte can be last byte of
-	multibyte SUEUF symbol sequence. So, you have to check previous byte - it has to be with 0 in highest bit.
-	Or it can be first byte of string.
+	multibyte SUEUF symbol sequence. So, you have to check previous byte - it must have 0 in the highest bit.
+	Or it can be first byte of the string.
 
-	To ensure null-terminating of input (indeterminant) SUEUF string you should put 2 (two) null bytes after
+	To ensure null-terminating of undetermined input SUEUF string you should put 2 (two) zero bytes after
 	string.
 
-	Word [SUEUF] is sound of relief.
+	Word [SUEUF] is sound of relief. That means simplification of Unicode encoding.
 */
 
 
 
 
 /// <summary>
-/// Let's set base size of type "sueuf" to one byte
+/// Base size of type "sueuf" - one byte
 /// </summary>
 typedef byte sueuf;
 
