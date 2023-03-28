@@ -4,20 +4,17 @@
     <Filter Include="units">
       <UniqueIdentifier>{6cf4c6bf-fae3-4f3e-9dd2-1bbe26265c87}</UniqueIdentifier>
     </Filter>
-    <Filter Include="units\sueuf.amd64">
-      <UniqueIdentifier>{33228928-afad-4381-a530-8239d6277867}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units\strings.amd64">
       <UniqueIdentifier>{f39654fd-7459-49b2-9a03-0be634278635}</UniqueIdentifier>
     </Filter>
     <Filter Include="Sueuf.Utf-8.Compare">
       <UniqueIdentifier>{08627a7a-877d-4ea7-9a00-b78106593f01}</UniqueIdentifier>
     </Filter>
+    <Filter Include="units\Sueuf.amd64">
+      <UniqueIdentifier>{1773f3bb-811f-475d-9142-9a57c0438c88}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="units\sueuf.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
     <ClCompile Include="units\errors.cpp">
       <Filter>units</Filter>
     </ClCompile>
@@ -45,11 +42,11 @@
     <ClCompile Include="Sueuf.Utf-8.Compare.cpp">
       <Filter>Sueuf.Utf-8.Compare</Filter>
     </ClCompile>
+    <ClCompile Include="units\Sueuf.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="units\sueuf.h">
-      <Filter>units</Filter>
-    </ClInclude>
     <ClInclude Include="units\generic.h">
       <Filter>units</Filter>
     </ClInclude>
@@ -80,14 +77,11 @@
     <ClInclude Include="units\memory.h">
       <Filter>units</Filter>
     </ClInclude>
+    <ClInclude Include="units\Sueuf.h">
+      <Filter>units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="units\sueuf.amd64\sueuf.length.in.bytes.asm">
-      <Filter>units\sueuf.amd64</Filter>
-    </MASM>
-    <MASM Include="units\sueuf.amd64\sueuf.length.in.symbols.asm">
-      <Filter>units\sueuf.amd64</Filter>
-    </MASM>
     <MASM Include="units\strings.amd64\memcpy.wrapped.asm">
       <Filter>units\strings.amd64</Filter>
     </MASM>
@@ -105,6 +99,12 @@
     </MASM>
     <MASM Include="units\strings.amd64\swap64.asm">
       <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\Sueuf.amd64\Sueuf_Length_In_Bytes.asm">
+      <Filter>units\Sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="units\Sueuf.amd64\Sueuf_Length_In_Symbols.asm">
+      <Filter>units\Sueuf.amd64</Filter>
     </MASM>
   </ItemGroup>
   <ItemGroup>

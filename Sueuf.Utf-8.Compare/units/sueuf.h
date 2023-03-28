@@ -26,98 +26,118 @@
 
 	In comparison with UTF-8:
 
-		1) SUEUF is more economic even for two-bytes symbols (14 bits of payload instead 11 in UTF-8);
+		1) Sueuf is more economic even for two-bytes symbols (14 bits of payload instead 11 in UTF-8);
 
-		2) SUEUF algorithm is simple;
+		2) Sueuf algorithm is simple;
 
-		3) SUEUF symbols can be extended without any problems of compatibility with already written strings.
+		3) Sueuf symbols can be extended without any problems of compatibility with already written strings.
 		   There is no need of creating new encoding when space of UTF-8 will be out.
 
-	null-termination of SUEUF string does the same single zero byte.
+	null-termination of Sueuf string does the same single zero byte.
 
 	Checking for null-termination is a little bit more complicated. Single zero byte can be last byte of
-	multibyte SUEUF symbol sequence. So, you have to check previous byte - it must have 0 in the highest bit.
+	multibyte Sueuf symbol sequence. So, you have to check previous byte - it must have 0 in the highest bit.
 	Or it can be first byte of the string.
 
-	To ensure null-terminating of undetermined input SUEUF string you should put 2 (two) zero bytes after
+	To ensure null-terminating of undetermined input Sueuf string you should put 2 (two) zero bytes after
 	string.
 
-	Word [SUEUF] is sound of relief. That means simplification of Unicode encoding.
+	Word [Sueuf] is sound of relief. That means simplification of Unicode encoding.
 */
 
 
 
 
 /// <summary>
-/// Base size of type "sueuf" - one byte
+/// Returns length of Sueuf-string in bytes not including null-terminating character
 /// </summary>
-typedef byte sueuf;
+/// 
+/// <remarks>
+/// Sueuf_String must point on first byte of symbol sequence,
+/// or else algorithm can return wrong value.
+/// </remarks>
+extern "C" uint Sueuf_Length_In_Bytes(const byte * Sueuf_String);
 
 
 
 
 /// <summary>
-/// Returns length of SUEUF-string in bytes
+/// Returns length of Sueuf-string in symbols
 /// </summary>
-extern "C" uint sueuf_length_in_bytes(const sueuf * string);
+extern "C" uint Sueuf_Length_In_Symbols(const byte * Sueuf_String);
 
 
 
 
 /// <summary>
-/// Returns length of SUEUF-string in symbols
-/// </summary>
-extern "C" uint sueuf_length_in_symbols(const sueuf * string);
-
-
-
-
-/// <summary>
-/// Converts SUEUF string to UTF-16 LE (Microsoft wchar_t). output_buffer_length - in wchar_t symbols.
+/// Converts Sueuf string to UTF-16 LE (Microsoft wchar_t).
+/// 
+/// Output_Buffer_Length - in wchar_t symbols.
+/// 
 /// If output buffer is not enough, converts so much symbols as possible, and returns false.
-/// If corrupted SUEUF symbol found omits it, on finish returns false.
-/// Always(if output_buffer_length > 0) null - terminates output string.
+/// 
+/// If corrupted Sueuf symbol is found - omits it, on finish returns false.
+/// 
+/// Always (if Output_Buffer_Length > 0) null-terminates output string.
 /// </summary>
-bool convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint output_buffer_length);
+bool Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buffer, const uint Output_Buffer_Length);
 
 
 
 
 /// <summary>
-/// Converts UTF-16 LE (Microsoft wchar_t) to SUEUF string. output_buffer_length - in bytes.
-/// If output buffer is not enough, converts so much symbols as possible, and returns false.
-/// If corrupted surrogate pair found omits it, on finish returns false.
-/// Always(if output_buffer_length > 0) null - terminates output string.
+/// Converts UTF-16 LE (Microsoft wchar_t) to Sueuf string.
+/// 
+/// Output_Buffer_Length - in bytes.
+/// 
+/// If Sueuf_Output_Buffer is not enough, converts so much symbols as possible, and returns false.
+/// 
+/// If corrupted surrogate pair is found - omits it, on finish returns false.
+/// 
+/// Always (if Output_Buffer_Length > 0) null-terminates output string.
 /// </summary>
-bool convert_utf_16_le_to_sueuf(const wchar_t * input, sueuf * output, const uint output_buffer_length);
+bool Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buffer, const uint Output_Buffer_Length);
 
 
 
 
 /// <summary>
-/// Normalizes char string to SUEUF (clearing bit 7 for all bytes in string).
-/// Written correctly char string - with US - ASCII symbols(codes 0x00...0x7F) - is ready for using as SUEUF string
-/// without preparing.This function ensures that string is correct exactly.
+/// Normalizes char string to Sueuf (clearing bit 7 for all bytes in string).
+/// 
+/// Written correctly char string - with US-ASCII symbols (codes 0x00...0x7F) -
+/// is ready for using as Sueuf string without preparing.
+/// 
+/// This function ensures that string is correct exactly.
+/// 
 /// Uncorrect symbol 0x80 is replaced by space - for avoiding string breaking.
 /// </summary>
-proc normalize_char_to_sueuf(char * string);
+proc Normalize_Char_To_Sueuf(char * String);
 
 
 
 
 /// <summary>
-/// Appends SUEUF string securely. Returns true if everything is OK.
+/// Appends Sueuf string securely.
+/// 
+/// Destination_Buffer_Length - in bytes.
+/// 
+/// Returns true if everything is OK.
+/// 
 /// If destination buffer is too small, appends much symbols as possible, and returns false.
-/// Always null - terminates string(if sueuf_length_in_bytes(destination) < destination_buffer_length).
+/// 
+/// Always null-terminates string (if Sueuf_Length_In_Bytes(Sueuf_Destination) < Destination_Buffer_Length).
 /// </summary>
-bool sueuf_append(sueuf * destination, const uint destination_buffer_length, const sueuf * append);
+bool Sueuf_Append(byte * Sueuf_Destination, const uint Destination_Buffer_Length, const byte * Sueuf_Append);
 
 
 
 
 /// <summary>
-/// Searches SUEUF string in SUEUF string.
-/// Returns pointer if found, null otherwise.Search respects multibyte symbol sequence wholeness -
-/// symbols are not breaked, search gives pointers only to FIRST byte of multibyte sequence.
+/// Searches Sueuf string in Sueuf string.
+/// 
+/// Returns pointer if found, null otherwise.
+/// 
+/// Search respects multibyte symbol sequence wholeness -
+/// symbols are not breaked, search gives pointers only to first byte of multibyte sequence.
 /// </summary>
-sueuf * sueuf_search(const sueuf * string, const sueuf * search);
+byte * Sueuf_Search(const byte * Sueuf_String, const byte * Sueuf_Search);

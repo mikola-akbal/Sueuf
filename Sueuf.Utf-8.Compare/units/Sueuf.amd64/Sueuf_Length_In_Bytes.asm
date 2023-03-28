@@ -6,10 +6,10 @@ _DATA ENDS
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; extern "C" uint sueuf_length_in_bytes(const sueuf * string);
+; extern "C" uint Sueuf_Length_In_Bytes(const byte * Sueuf_String);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-	PUBLIC sueuf_length_in_bytes
-	sueuf_length_in_bytes PROC
+	PUBLIC Sueuf_Length_In_Bytes
+	Sueuf_Length_In_Bytes PROC
 
 		; save non-volatile registers
 		push rdi
@@ -71,7 +71,7 @@ _TEXT SEGMENT
 
 		ret
 
-	sueuf_length_in_bytes ENDP
+	Sueuf_Length_In_Bytes ENDP
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 _TEXT ENDS

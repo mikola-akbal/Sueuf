@@ -18,27 +18,68 @@
 
 extern "C"
 uint
-sueuf_length_in_bytes(const sueuf * string)
+Sueuf_Length_In_Bytes(const byte * Sueuf_String)
 {
-	if (!*(const byte *)string)
+	const byte * Current_Pointer = Sueuf_String;
+
+	byte Current_Byte = *Current_Pointer;
+
+
+
+
+	// If first byte of Sueuf string is 0 - that is null-terminating character
+
+	if (Current_Byte == 0)
 	{
 		return 0;
 	}
 
-	const byte * current = (const byte *)string;
+
+
+
+	// Move to the second byte
+
+	Current_Pointer++;
+
+
+
 
 	while (true)
 	{
-		if (!*current++)
+		Current_Byte = *Current_Pointer;
+
+		// If current byte is 0 -
+		// it can be last zero byte of multibyte symbol sequence
+		// or it can be null-terminating character
+
+		if (Current_Byte == 0)
 		{
-			if (!(*(current - 2) & 0x80))
+			byte Previous_Byte = *(Current_Pointer - 1);
+
+			// If highest bit of previous byte is 0 -
+			// previous byte is last byte of multibyte symbol sequence.
+			// That means current zero byte is null-terminating character.
+
+			if (Previous_Byte & 0x80 == 0)
 			{
 				break;
 			}
 		}
+
+
+
+
+		// Move to the next byte
+
+		Current_Pointer++;
 	}
 
-	return (current - (const byte *)string - 1);
+
+
+
+	uint Length = (Current_Pointer - Sueuf_String);
+
+	return Length;
 }
 
 
@@ -46,21 +87,21 @@ sueuf_length_in_bytes(const sueuf * string)
 
 extern "C"
 uint
-sueuf_length_in_symbols(const sueuf * string)
+Sueuf_Length_In_Symbols(const byte * Sueuf_String)
 {
-	uint length_in_bytes = sueuf_length_in_bytes(string);
+	uint Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
 
-	uint non_last = 0;
+	uint Non_Last = 0;
 
-	for (uint index = 0; index < length_in_bytes; index++)
+	for (uint Index = 0; Index < Length_In_Bytes; Index++)
 	{
-		if (((const byte *)string)[index] & 0x80)
+		if (Sueuf_String[Index] & 0x80)
 		{
-			non_last++;
+			Non_Last++;
 		}
 	}
 
-	return (length_in_bytes - non_last);
+	return (Length_In_Bytes - Non_Last);
 }
 
 #endif
@@ -89,7 +130,7 @@ convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint out
 	/// <summary>
 	/// input length in bytes
 	/// </summary>
-	uint input_length = sueuf_length_in_bytes(input);
+	uint input_length = Sueuf_Length_In_Bytes(input);
 
 
 
@@ -433,13 +474,13 @@ normalize_char_to_sueuf(char * string)
 
 
 bool
-sueuf_append(sueuf * destination, const uint destination_buffer_length, const sueuf * append)
+Sueuf_Append(byte * Sueuf_Destination, const uint Destination_Buffer_Length, const byte * Sueuf_Append)
 {
-	uint destination_length = sueuf_length_in_bytes(destination);
+	uint destination_length = Sueuf_Length_In_Bytes(destination);
 
 	if (destination_length >= destination_buffer_length)
 	{
-		error("sueuf_append() - invalid parameter: destination_length >= destination_buffer_length");
+		error("Sueuf_Append() - invalid parameter: destination_length >= destination_buffer_length");
 
 		return false;
 	}
@@ -447,7 +488,7 @@ sueuf_append(sueuf * destination, const uint destination_buffer_length, const su
 
 
 
-	uint append_length = sueuf_length_in_bytes(append);
+	uint append_length = Sueuf_Length_In_Bytes(append);
 
 	bool result;
 
@@ -461,7 +502,7 @@ sueuf_append(sueuf * destination, const uint destination_buffer_length, const su
 	}
 	else
 	{
-		error("sueuf_append() - destination buffer is too small, append string is truncated");
+		error("Sueuf_Append() - destination buffer is too small, append string is truncated");
 
 		copy_length = destination_buffer_length - destination_length - 1;
 
@@ -487,9 +528,9 @@ sueuf_append(sueuf * destination, const uint destination_buffer_length, const su
 sueuf *
 sueuf_search(const sueuf * string, const sueuf * search)
 {
-	uint string_length = sueuf_length_in_bytes(string);
+	uint string_length = Sueuf_Length_In_Bytes(string);
 
-	uint search_length = sueuf_length_in_bytes(search);
+	uint search_length = Sueuf_Length_In_Bytes(search);
 
 
 
