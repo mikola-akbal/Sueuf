@@ -529,19 +529,22 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 
 
 proc
-normalize_char_to_sueuf(char * string)
+Normalize_Char_To_Sueuf(char * String)
 {
-	uint index = 0;
+	uint Index = 0;
 
-	while (string[index])
+	while (String[Index])
 	{
-		string[index] &= 0x7F;
+		String[Index] &= 0x7F;
 
 		// For avoiding string break in case of symbol 0x80 - replace it with space
 
-		if(!string[index]) string[index] = ' ';
+		if (!String[Index])
+		{
+			String[Index] = ' ';
+		}
 
-		index++;
+		Index++;
 	}
 }
 
@@ -551,11 +554,11 @@ normalize_char_to_sueuf(char * string)
 bool
 Sueuf_Append(byte * Sueuf_Destination, const uint Destination_Buffer_Length, const byte * Sueuf_Append)
 {
-	uint destination_length = Sueuf_Length_In_Bytes(destination);
+	uint Destination_Length = Sueuf_Length_In_Bytes(Sueuf_Destination);
 
-	if (destination_length >= destination_buffer_length)
+	if (Destination_Length >= Destination_Buffer_Length)
 	{
-		error("Sueuf_Append() - invalid parameter: destination_length >= destination_buffer_length");
+		error("Sueuf_Append() - invalid parameter: Destination_Length >= Destination_Buffer_Length");
 
 		return false;
 	}
@@ -563,38 +566,44 @@ Sueuf_Append(byte * Sueuf_Destination, const uint Destination_Buffer_Length, con
 
 
 
-	uint append_length = Sueuf_Length_In_Bytes(append);
+	uint Append_Length = Sueuf_Length_In_Bytes(Sueuf_Append);
 
-	bool result;
 
-	uint copy_length;
 
-	if (destination_length + append_length + 1 <= destination_buffer_length)
+
+	bool Result;
+
+
+
+
+	uint Copy_Length;
+
+	if (Destination_Length + Append_Length + 1 <= Destination_Buffer_Length)
 	{
-		copy_length = append_length;
+		Copy_Length = Append_Length;
 
-		result = true;
+		Result = true;
 	}
 	else
 	{
 		error("Sueuf_Append() - destination buffer is too small, append string is truncated");
 
-		copy_length = destination_buffer_length - destination_length - 1;
+		Copy_Length = Destination_Buffer_Length - Destination_Length - 1;
 
-		result = false;
+		Result = false;
 	}
 
 
 
 
-	memcpy(destination + destination_length, append, copy_length * sizeof(byte));
+	memcpy(Sueuf_Destination + Destination_Length, Sueuf_Append, Copy_Length * sizeof(byte));
 
-	destination[destination_length + copy_length] = 0;
-
-
+	Sueuf_Destination[Destination_Length + Copy_Length] = 0;
 
 
-	return result;
+
+
+	return Result;
 }
 
 
@@ -628,7 +637,7 @@ sueuf_search(const sueuf * string, const sueuf * search)
 
 		if (result == string)
 		{
-			return (sueuf *)result;
+			return (sueuf *)Result;
 		}
 
 
@@ -638,7 +647,7 @@ sueuf_search(const sueuf * string, const sueuf * search)
 
 		if (!(*(result - 1) & 0x80))
 		{
-			return (sueuf *)result;
+			return (sueuf *)Result;
 		}
 
 
