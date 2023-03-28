@@ -609,23 +609,23 @@ Sueuf_Append(byte * Sueuf_Destination, const uint Destination_Buffer_Length, con
 
 
 
-sueuf *
-sueuf_search(const sueuf * string, const sueuf * search)
+byte *
+Sueuf_Search(const byte * Sueuf_String, const byte * Sueuf_Search)
 {
-	uint string_length = Sueuf_Length_In_Bytes(string);
+	uint String_Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
 
-	uint search_length = Sueuf_Length_In_Bytes(search);
-
-
+	uint Search_Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_Search);
 
 
-	const byte * current = string;
+
+
+	const byte * Current = Sueuf_String;
 
 	while (true)
 	{
-		byte * result = memory_search(current, string_length - (current - string), search, search_length);
+		byte * Result = memory_search(Current, String_Length_In_Bytes - (Current - Sueuf_String), Sueuf_Search, Search_Length_In_Bytes);
 
-		if (result == null)
+		if (Result == null)
 		{
 			return null;
 		}
@@ -635,9 +635,9 @@ sueuf_search(const sueuf * string, const sueuf * search)
 
 		// Found on string begin
 
-		if (result == string)
+		if (Result == Sueuf_String)
 		{
-			return (sueuf *)Result;
+			return Result;
 		}
 
 
@@ -645,9 +645,9 @@ sueuf_search(const sueuf * string, const sueuf * search)
 
 		// If previous byte has 0 in highest bit - found sequence is on the multibyte sequence boundary - we found
 
-		if (!(*(result - 1) & 0x80))
+		if (!(*(Result - 1) & 0x80))
 		{
-			return (sueuf *)Result;
+			return Result;
 		}
 
 
@@ -655,9 +655,9 @@ sueuf_search(const sueuf * string, const sueuf * search)
 
 		// Else - continue search
 
-		current = result + 1;
+		Current = Result + 1;
 
-		if ((uint)(current - (byte *)string) >= string_length)
+		if ((uint)(Current - (byte *)Sueuf_String) >= String_Length_In_Bytes)
 		{
 			return null;
 		}
