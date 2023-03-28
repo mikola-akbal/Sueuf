@@ -13,10 +13,112 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="units">
+      <UniqueIdentifier>{6cf4c6bf-fae3-4f3e-9dd2-1bbe26265c87}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="units\sueuf.amd64">
+      <UniqueIdentifier>{33228928-afad-4381-a530-8239d6277867}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="units\strings.amd64">
+      <UniqueIdentifier>{f39654fd-7459-49b2-9a03-0be634278635}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sueuf.Utf-8.Compare.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="units\sueuf.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\errors.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\strings.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\threads.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\time.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\executable.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\files.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\mutex.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\memory.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="units\sueuf.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\generic.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\errors.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\strings.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\threads.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\time.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\targetver.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\executable.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\files.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\mutex.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\memory.h">
+      <Filter>units</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="units\sueuf.amd64\sueuf.length.in.bytes.asm">
+      <Filter>units\sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="units\sueuf.amd64\sueuf.length.in.symbols.asm">
+      <Filter>units\sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\memcpy.wrapped.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\memory.search.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\memset.wrapped.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\swap16.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\swap32.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\swap64.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="units\strings.amd64\strings.inc">
+      <Filter>units\strings.amd64</Filter>
+    </None>
   </ItemGroup>
 </Project>
