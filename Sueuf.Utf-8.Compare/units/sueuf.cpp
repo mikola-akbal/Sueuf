@@ -179,11 +179,11 @@ Sueuf_Length_In_Symbols_Prev(const byte * Sueuf_String)
 
 
 bool
-convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint output_buffer_length)
+Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buffer, const uint Output_Buffer_Length)
 {
-	if (output_buffer_length == 0)
+	if (Output_Buffer_Length == 0)
 	{
-		error("convert_sueuf_to_utf_16_le() - output_buffer_length == 0");
+		error("Convert_Sueuf_To_Utf_16_Le() - Output_Buffer_Length == 0");
 
 		return false;
 	}
@@ -191,61 +191,61 @@ convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint out
 
 
 
-	bool result = true;
+	bool Result = true;
 
 
 
 
 	/// <summary>
-	/// input length in bytes
+	/// Input length in bytes
 	/// </summary>
-	uint input_length = Sueuf_Length_In_Bytes(input);
+	uint Input_Sueuf_String_Length_In_Bytes = Sueuf_Length_In_Bytes(Input_Sueuf_String);
 
 
 
 
 	/// <summary>
-	/// count of symbols already written to output
+	/// Count of symbols already written to output
 	/// </summary>
-	uint output_length = 0;
+	uint Output_Length = 0;
 
 
 
 
-	uint index = 0;
+	uint Index = 0;
 
-	while (index < input_length)
+	while (Index < Input_Sueuf_String_Length_In_Bytes)
 	{
-		// Finf first symbol in SUEUF sequence
+		// Finf first symbol in Sueuf sequence
 
-		uint first = index;
+		uint First = Index;
 
 		while (true)
 		{
-			if (!(*((byte *)input + first) & 0x80))
+			if (!(*(Input_Sueuf_String + First) & 0x80))
 			{
 				break;
 			}
 
-			first++;
+			First++;
 		}
 
-		uint length = first - index + 1;
+		uint Length = First - Index + 1;
 
 
 
 
 		// length of 4 bytes means value of code at least 0x200000 - maximum value that can contain UTF-16 is 0x10FFFF
 
-		if (length >= 4)
+		if (Length >= 4)
 		{
-			error_uint64("convert_sueuf_to_utf_16_le() - too long SUEUF symbol found. length = ", length);
+			error_uint64("Convert_Sueuf_To_Utf_16_Le() - too long Sueuf symbol found. Length = ", Length);
 
 			// Omit this symbol
 
-			index = first + 1;
+			Index = First + 1;
 
-			result = false;
+			Result = false;
 
 			continue;
 		}
@@ -253,15 +253,15 @@ convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint out
 
 
 
-		uint32 code = 0;
+		uint32 Code = 0;
 
-		for (uint i = 0; i < length; i++)
+		for (uint i = 0; i < Length; i++)
 		{
 			// Algorithm is very simple
 
-			code <<= 7;
+			Code <<= 7;
 
-			code |= *((byte *)input + index + i) & 0x7F;
+			Code |= *(Input_Sueuf_String + Index + i) & 0x7F;
 		}
 
 
@@ -269,13 +269,13 @@ convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint out
 
 		// Maximum possible value that UTF-16 can contain
 
-		if (code > 0x10FFFF)
+		if (Code > 0x10FFFF)
 		{
-			error_hexadecimal("convert_sueuf_to_utf_16_le() - code value is greater than UTF-16 can contain: code = ", code);
+			error_hexadecimal("Convert_Sueuf_To_Utf_16_Le() - Code value is greater than UTF-16 can contain: Code = ", Code);
 
-			index = first + 1;
+			Index = First + 1;
 
-			result = false;
+			Result = false;
 
 			continue;
 		}
@@ -285,13 +285,13 @@ convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint out
 
 		// Codes reserved for surrogate symbols - incorrect
 
-		if (code >= 0xD800 && code <= 0xDFFF)
+		if (Code >= 0xD800 && Code <= 0xDFFF)
 		{
-			error_hexadecimal("convert_sueuf_to_utf_16_le() - code value is reserved for UTF-16 surrogate symbols. code = ", code);
+			error_hexadecimal("Convert_Sueuf_To_Utf_16_Le() - Code value is reserved for UTF-16 surrogate symbols. Code = ", Code);
 
-			index = first + 1;
+			Index = First + 1;
 
-			result = false;
+			Result = false;
 
 			continue;
 		}
@@ -300,24 +300,24 @@ convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint out
 
 
 		// Regular
-		if (code <= 0xFFFF)
+		if (Code <= 0xFFFF)
 		{
-			length = 1;
+			Length = 1;
 		}
 		// Surrogate pair
 		else
 		{
-			length = 2;
+			Length = 2;
 		}
 
 
 
 
-		if (output_length + length + 1 > output_buffer_length)
+		if (Output_Length + Length + 1 > Output_Buffer_Length)
 		{
-			error("convert_sueuf_to_utf_16_le() - there is no more space in output buffer");
+			error("Convert_Sueuf_To_Utf_16_Le() - there is no more space in output buffer");
 
-			result = false;
+			Result = false;
 
 			break;
 		}
@@ -326,33 +326,39 @@ convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint out
 
 
 		// Regular
-		if (code <= 0xFFFF)
+		if (Code <= 0xFFFF)
 		{
-			output[output_length++] = (uint16)code;
+			Output_Buffer[Output_Length++] = (uint16)Code;
 		}
 		// Surrogate pair
 		else
 		{
-			uint32 code_without_offset = code - 0x10000;
+			uint32 Code_Without_Offset = Code - 0x10000;
 
-			uint16 high = (uint16)(code_without_offset >> 10 & 0x03FF) + 0xD800;
+			uint16 High = (uint16)(Code_Without_Offset >> 10 & 0x03FF) + 0xD800;
 
-			uint16 low = (uint16)(code_without_offset & 0x03FF) + 0xDC00;
-
-
+			uint16 Low  = (uint16)(Code_Without_Offset       & 0x03FF) + 0xDC00;
 
 
-			output[output_length++] = high;
 
-			output[output_length++] = low;
+
+			Output_Buffer[Output_Length++] = High;
+
+			Output_Buffer[Output_Length++] = Low;
 		}
 
-		index = first + 1;
+		Index = First + 1;
 	}
 
-	output[output_length] = 0;
 
-	return result;
+
+
+	Output_Buffer[Output_Length] = 0;
+
+
+
+
+	return Result;
 }
 
 
@@ -452,7 +458,7 @@ convert_utf_16_le_to_sueuf(const wchar_t * input, sueuf * output, const uint out
 
 
 		/*	Maximum code value from UTF-16 can be: 0x0010FFFF = 0000.0000.0001.0000.1111.1111.1111.1111
-		 *	Only 21 lowest bits are significant - are mapped to 7-7-7 bits of SUEUF
+		 *	Only 21 lowest bits are significant - are mapped to 7-7-7 bits of Sueuf
 		*/
 
 		byte high_seven   = (byte)(code >> 14 & 0x0000007F);
@@ -510,7 +516,7 @@ convert_utf_16_le_to_sueuf(const wchar_t * input, sueuf * output, const uint out
 
 
 
-	// Place null-termination of SUEUF string
+	// Place null-termination of Sueuf string
 	output[output_length] = 0;
 
 
