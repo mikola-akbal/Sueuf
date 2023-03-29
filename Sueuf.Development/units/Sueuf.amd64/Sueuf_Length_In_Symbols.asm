@@ -1,7 +1,7 @@
 ; This code is submitted to public domain by author - Mikola Akbal, 2023
 
-; extern "C" uint sueuf_length_in_bytes(const sueuf * string);
-EXTERN sueuf_length_in_bytes: PROC
+; extern "C" uint Sueuf_Length_In_Bytes(const byte * Sueuf_String);
+EXTERN Sueuf_Length_In_Bytes: PROC
 
 _DATA SEGMENT
 _DATA ENDS
@@ -9,70 +9,105 @@ _DATA ENDS
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; extern "C" uint sueuf_length_in_symbols(const sueuf * string);
+; extern "C" uint Sueuf_Length_In_Symbols(const byte * Sueuf_String);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-	PUBLIC sueuf_length_in_symbols
-	sueuf_length_in_symbols PROC
+	PUBLIC Sueuf_Length_In_Symbols
+	Sueuf_Length_In_Symbols PROC
 
-		; save non-volatile registers
+		; Save non-volatile registers
 		push r12
 
-				; r12 - assign for "string"
-				string TEXTEQU <r12>
 
-		; string = argument
-		mov string, rcx
 
-				; rax - assign for "length_in_bytes"
-				length_in_bytes TEXTEQU <rax>
 
-		; uint length_in_bytes = sueuf_length_in_bytes(string);
-		call sueuf_length_in_bytes
+				; r12 - assign for "Sueuf_String"
+				Sueuf_String TEXTEQU <r12>
 
-		; if(length_in_bytes == 0) goto exit, result = 0 (already in rax)
-		test length_in_bytes, length_in_bytes
-		jz exit
+		; Sueuf_String = argument
+		mov Sueuf_String, rcx
 
-	;*********************** cycle ****************************
 
-					; rcx - assign for "index" in loop
-					index TEXTEQU <rcx>
 
-			; index = length_in_bytes
-			mov index, length_in_bytes
 
-			; index = length_in_bytes...1
+				; rax - assign for "Length_In_Bytes"
+				Length_In_Bytes TEXTEQU <rax>
 
-					; rdx - assign for "non_last"
-					non_last TEXTEQU <rdx>
+		; uint Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
+		call Sueuf_Length_In_Bytes
 
-			; non_last = 0
-			xor non_last, non_last
 
-	cycle:
 
-			; carry_flag = value of [bit 7]
-			; attention - instruction "bt" works only with { word, dword, qword }
-			bt word ptr [string + index - 1], 7
 
-			; non_last += carry_flag
-			adc non_last, 0
+		; if (Length_In_Bytes == 0) goto Exit, Result = 0 (already in rax)
+		test Length_In_Bytes, Length_In_Bytes
+		jz Exit
 
-			loop cycle
 
-	;******************** cycle - end *************************
 
-		; result (length_in_bytes in rax) = length_in_bytes - non_last
-		sub length_in_bytes, non_last
 
-	exit:
+	;*********************** Cycle ****************************
 
-		; restore non-volatile registers
+					; rcx - assign for index in loop
+					; rcx is decremented by loop automatically
+					Index TEXTEQU <rcx>
+
+			; Index = Length_In_Bytes
+			mov Index, Length_In_Bytes
+
+
+
+
+			; Index will go through values { Length_In_Bytes ... 1 }
+
+
+
+
+					; rdx - assign for "Non_Last_Byte_Counter"
+					Non_Last_Byte_Counter TEXTEQU <rdx>
+
+			; Non_Last_Byte_Counter = 0
+			xor Non_Last_Byte_Counter, Non_Last_Byte_Counter
+
+
+
+
+	; It seems, these 3 instructions is the fastest way of counting highest bit state.
+	; 
+	; Sequence "test byte ptr []; loopnz; inc Counter; loop Cycle;" is alternative.
+	; But for wide used ASCII it gives 4 instructions per byte.
+	; Cyrillic letters will give average the same 3 instructions per byte.
+	; Letters longer then 2 bytes are rare.
+	Cycle:
+
+			; Carry_Flag (CF) = value of [bit 7]
+			; Attention - instruction "bt" works only with { word, dword, qword }
+			; Memory border is OK - word does not pass it because of null-terminating character
+			bt word ptr [Sueuf_String + Index - 1], 7
+
+			; Non_Last_Byte_Counter += Carry_Flag
+			adc Non_Last_Byte_Counter, 0
+
+			loop Cycle
+
+	;******************** Cycle - end *************************
+
+
+
+
+		; Result (Length_In_Bytes in rax) = Length_In_Bytes - Non_Last_Byte_Counter
+		sub Length_In_Bytes, Non_Last_Byte_Counter
+
+
+
+
+	Exit:
+
+		; Restore non-volatile registers
 		pop r12
 
 		ret
 
-	sueuf_length_in_symbols ENDP
+	Sueuf_Length_In_Symbols ENDP
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 _TEXT ENDS

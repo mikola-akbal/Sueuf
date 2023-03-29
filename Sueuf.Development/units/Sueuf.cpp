@@ -20,6 +20,15 @@
 
 
 /// <summary>
+/// true  - if highest bit of the Byte is one.
+/// false - if highest bit of the Byte is zero.
+/// </summary>
+#define Highest_Bit_Of_The_Byte_Is_One(Byte) (((Byte) & 0x80) != 0)
+
+
+
+
+/// <summary>
 /// Sueuf byte payload mask - low 7 bits of byte is payload
 /// </summary>
 #define Sueuf_Byte_Payload_Mask (0x7F)
@@ -105,23 +114,39 @@ Sueuf_Length_In_Bytes(const byte * Sueuf_String)
 
 
 
+/// <remarks>
+/// This algorithm looks strange.
+/// It is C-version of the most efficient algorithm of this function in amd64 module.
+/// </remarks>
 extern "C"
 uint
 Sueuf_Length_In_Symbols(const byte * Sueuf_String)
 {
 	uint Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
 
-	uint Non_Last = 0;
+
+
+
+	/// <summary>
+	/// Counter of bytes that are not last in symbol multibyte sequence
+	/// </summary>
+	uint Non_Last_Byte_Counter = 0;
+
+
+
 
 	for (uint Index = 0; Index < Length_In_Bytes; Index++)
 	{
-		if (Sueuf_String[Index] & 0x80)
+		if (Highest_Bit_Of_The_Byte_Is_One(Sueuf_String[Index]))
 		{
-			Non_Last++;
+			Non_Last_Byte_Counter++;
 		}
 	}
 
-	return (Length_In_Bytes - Non_Last);
+
+
+
+	return (Length_In_Bytes - Non_Last_Byte_Counter);
 }
 
 #endif
