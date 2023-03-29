@@ -42,7 +42,7 @@
     <ClCompile Include="Sueuf.Development.cpp">
       <Filter>Sueuf.Development</Filter>
     </ClCompile>
-    <ClCompile Include="units\Sueuf2.cpp">
+    <ClCompile Include="units\Sueuf.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -77,7 +77,7 @@
     <ClInclude Include="units\memory.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\Sueuf2.h">
+    <ClInclude Include="units\Sueuf.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>

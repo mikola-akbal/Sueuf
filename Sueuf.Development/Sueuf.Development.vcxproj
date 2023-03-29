@@ -147,7 +147,7 @@
     <ClCompile Include="units\memory.cpp" />
     <ClCompile Include="units\mutex.cpp" />
     <ClCompile Include="units\strings.cpp" />
-    <ClCompile Include="units\Sueuf2.cpp" />
+    <ClCompile Include="units\Sueuf.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
   </ItemGroup>
@@ -159,7 +159,7 @@
     <ClInclude Include="units\memory.h" />
     <ClInclude Include="units\mutex.h" />
     <ClInclude Include="units\strings.h" />
-    <ClInclude Include="units\Sueuf2.h" />
+    <ClInclude Include="units\Sueuf.h" />
     <ClInclude Include="units\targetver.h" />
     <ClInclude Include="units\threads.h" />
     <ClInclude Include="units\time.h" />
