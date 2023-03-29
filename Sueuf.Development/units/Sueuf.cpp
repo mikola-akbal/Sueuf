@@ -109,92 +109,19 @@ extern "C"
 uint
 Sueuf_Length_In_Symbols(const byte * Sueuf_String)
 {
-	const byte * Current_Pointer = Sueuf_String;
+	uint Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
 
-	byte Current_Byte = *Current_Pointer;
+	uint Non_Last = 0;
 
-
-
-
-	// If first byte of Sueuf string is 0 - that is null-terminating character
-
-	if (Current_Byte == 0)
+	for (uint Index = 0; Index < Length_In_Bytes; Index++)
 	{
-		return 0;
-	}
-
-
-
-
-	uint Length_In_Symbols = 0;
-
-
-
-
-	// If highest bit of the byte is zero - it is last byte in multibyte symbol sequence
-
-	if (Highest_Bit_Of_The_Byte_Is_Zero(Current_Byte))
-	{
-		Length_In_Symbols++;
-	}
-
-
-
-
-	// Move to the second byte
-
-	Current_Pointer++;
-
-
-
-
-	while (true)
-	{
-		Current_Byte = *Current_Pointer;
-
-
-
-
-		// If current byte is 0 -
-		// it can be last zero byte of multibyte symbol sequence
-		// or it can be null-terminating character
-
-		if (Current_Byte == 0)
+		if (Sueuf_String[Index] & 0x80)
 		{
-			byte Previous_Byte = *(Current_Pointer - 1);
-
-			// If highest bit of previous byte is 0 -
-			// previous byte is last byte of multibyte symbol sequence.
-			// That means current zero byte is null-terminating character.
-
-			if (Highest_Bit_Of_The_Byte_Is_Zero(Previous_Byte))
-			{
-				break;
-			}
+			Non_Last++;
 		}
-
-
-
-
-		// If highest bit of the byte is zero - it is last byte in multibyte symbol sequence
-
-		if (Highest_Bit_Of_The_Byte_Is_Zero(Current_Byte))
-		{
-			Length_In_Symbols++;
-		}
-
-
-
-
-		// Move to the next byte
-
-		Current_Pointer++;
 	}
 
-
-
-
-	return Length_In_Symbols;
+	return (Length_In_Bytes - Non_Last);
 }
 
 #endif
