@@ -60,6 +60,9 @@
     <ClCompile Include="units\Random_Buffer.cpp">
       <Filter>units</Filter>
     </ClCompile>
+    <ClCompile Include="Sueuf_Test\Sueuf_Length_In_Symbols_Realization_Equality.cpp">
+      <Filter>Sueuf_Test</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="units\generic.h">
@@ -104,6 +107,9 @@
     <ClInclude Include="units\Random_Buffer.h">
       <Filter>units</Filter>
     </ClInclude>
+    <ClInclude Include="Sueuf_Test\Sueuf_Length_In_Symbols_Realization_Equality.h">
+      <Filter>Sueuf_Test</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <MASM Include="units\strings.amd64\memcpy.wrapped.asm">
@@ -131,6 +137,9 @@
       <Filter>units\Sueuf.amd64</Filter>
     </MASM>
     <MASM Include="Sueuf_Test\Sueuf.amd64\Sueuf_Length_In_Bytes_amd64.asm">
+      <Filter>Sueuf_Test\Sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="Sueuf_Test\Sueuf.amd64\Sueuf_Length_In_Symbols_amd64.asm">
       <Filter>Sueuf_Test\Sueuf.amd64</Filter>
     </MASM>
   </ItemGroup>

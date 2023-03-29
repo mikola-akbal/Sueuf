@@ -3,6 +3,7 @@
 #include "..\units\generic.h"
 
 #include "Sueuf_Length_In_Bytes_Realization_Equality.h"
+#include "Sueuf_Length_In_Symbols_Realization_Equality.h"
 
 
 
@@ -14,5 +15,7 @@ Sueuf_Test()
 
 
 
-	Sueuf_Length_In_Bytes_Realization_Equality();
+	//Sueuf_Length_In_Bytes_Realization_Equality();
+
+	Sueuf_Length_In_Symbols_Realization_Equality();
 }

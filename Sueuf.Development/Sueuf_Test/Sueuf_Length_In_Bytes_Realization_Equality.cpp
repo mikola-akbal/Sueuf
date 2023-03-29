@@ -21,7 +21,7 @@ extern "C" uint Sueuf_Length_In_Bytes_amd64(const byte * Sueuf_String);
 
 
 
-extern "C"
+static
 uint
 Sueuf_Length_In_Bytes_C(const byte * Sueuf_String)
 {
