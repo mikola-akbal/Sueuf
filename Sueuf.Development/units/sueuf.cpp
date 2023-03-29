@@ -10,6 +10,23 @@
 
 
 
+/// <summary>
+/// true  - if highest bit of the Byte is zero.
+/// false - if highest bit of the Byte is one.
+/// </summary>
+#define Highest_Bit_Of_The_Byte_Is_Zero(Byte) (((Byte) & 0x80) == 0)
+
+
+
+
+/// <summary>
+/// Sueuf byte payload mask - low 7 bits of byte is payload
+/// </summary>
+#define Sueuf_Byte_Payload_Mask (0x7F)
+
+
+
+
 #if defined(_M_AMD64)
 
 	/* Realization is in separate assembler module */
@@ -48,6 +65,9 @@ Sueuf_Length_In_Bytes(const byte * Sueuf_String)
 	{
 		Current_Byte = *Current_Pointer;
 
+
+
+
 		// If current byte is 0 -
 		// it can be last zero byte of multibyte symbol sequence
 		// or it can be null-terminating character
@@ -60,7 +80,7 @@ Sueuf_Length_In_Bytes(const byte * Sueuf_String)
 			// previous byte is last byte of multibyte symbol sequence.
 			// That means current zero byte is null-terminating character.
 
-			if ((Previous_Byte & 0x80) == 0)
+			if (Highest_Bit_Of_The_Byte_Is_Zero(Previous_Byte))
 			{
 				break;
 			}
@@ -106,6 +126,21 @@ Sueuf_Length_In_Symbols(const byte * Sueuf_String)
 
 
 
+	uint Length_In_Symbols = 0;
+
+
+
+
+	// If highest bit of the byte is zero - it is last byte in multibyte symbol sequence
+
+	if (Highest_Bit_Of_The_Byte_Is_Zero(Current_Byte))
+	{
+		Length_In_Symbols++;
+	}
+
+
+
+
 	// Move to the second byte
 
 	Current_Pointer++;
@@ -116,6 +151,9 @@ Sueuf_Length_In_Symbols(const byte * Sueuf_String)
 	while (true)
 	{
 		Current_Byte = *Current_Pointer;
+
+
+
 
 		// If current byte is 0 -
 		// it can be last zero byte of multibyte symbol sequence
@@ -129,10 +167,20 @@ Sueuf_Length_In_Symbols(const byte * Sueuf_String)
 			// previous byte is last byte of multibyte symbol sequence.
 			// That means current zero byte is null-terminating character.
 
-			if ((Previous_Byte & 0x80) == 0)
+			if (Highest_Bit_Of_The_Byte_Is_Zero(Previous_Byte))
 			{
 				break;
 			}
+		}
+
+
+
+
+		// If highest bit of the byte is zero - it is last byte in multibyte symbol sequence
+
+		if (Highest_Bit_Of_The_Byte_Is_Zero(Current_Byte))
+		{
+			Length_In_Symbols++;
 		}
 
 
@@ -146,31 +194,7 @@ Sueuf_Length_In_Symbols(const byte * Sueuf_String)
 
 
 
-	uint Length = (Current_Pointer - Sueuf_String);
-
-	return Length;
-}
-
-
-
-
-extern "C"
-uint
-Sueuf_Length_In_Symbols_Prev(const byte * Sueuf_String)
-{
-	uint Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
-
-	uint Non_Last = 0;
-
-	for (uint Index = 0; Index < Length_In_Bytes; Index++)
-	{
-		if (Sueuf_String[Index] & 0x80)
-		{
-			Non_Last++;
-		}
-	}
-
-	return (Length_In_Bytes - Non_Last);
+	return Length_In_Symbols;
 }
 
 #endif
@@ -285,7 +309,8 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 		// Codes reserved for surrogate symbols - incorrect
 
-		if (Code >= 0xD800 && Code <= 0xDFFF)
+		if (Code >= 0xD800 &&
+			Code <= 0xDFFF)
 		{
 			error_hexadecimal("Convert_Sueuf_To_Utf_16_Le() - Code value is reserved for UTF-16 surrogate symbols. Code = ", Code);
 
@@ -405,7 +430,8 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 		uint32 Code;
 
 		// Regular
-		if (Current < 0xD800 || Current > 0xDFFF)
+		if (Current < 0xD800 ||
+			Current > 0xDFFF)
 		{
 			Code = Current;
 		}
@@ -414,7 +440,8 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 		{
 			uint16 High = Current;
 
-			if (!(High >= 0xD800 && High <= 0xDBFF))
+			if (!(High >= 0xD800 &&
+				  High <= 0xDBFF))
 			{
 				error_hexadecimal("Convert_Utf_16_Le_To_Sueuf() - wrong high symbol of surrogate pair. High = ", High);
 
@@ -437,7 +464,8 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 
 			uint16 Low = Input_String[Index + 1];
 
-			if (!(Low >= 0xDC00 && Low <= 0xDFFF))
+			if (!(Low >= 0xDC00 &&
+				  Low <= 0xDFFF))
 			{
 				error_hexadecimal("Convert_Utf_16_Le_To_Sueuf() - wrong Low symbol of surrogate pair. Low = ", Low);
 
@@ -461,11 +489,11 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 		 *	Only 21 lowest bits are significant - are mapped to 7-7-7 bits of Sueuf
 		*/
 
-		byte   High_Seven = (byte)(Code >> 14 & 0x0000007F);
+		byte   High_Seven = (byte)((Code >> 14) & 0x0000007F);
 
-		byte Middle_Seven = (byte)(Code >>  7 & 0x0000007F);
+		byte Middle_Seven = (byte)((Code >>  7) & 0x0000007F);
 
-		byte    Low_Seven = (byte)(Code       & 0x0000007F);
+		byte    Low_Seven = (byte)( Code        & 0x0000007F);
 
 
 
@@ -502,15 +530,16 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 
 		if (High_Seven)
 		{
-			*((byte *)Sueuf_Output_Buffer + Output_Length++) = 0x80 | High_Seven;
+			*(Sueuf_Output_Buffer + Output_Length++) = 0x80 | High_Seven;
 		}
 
-		if (High_Seven || Middle_Seven)
+		if (High_Seven ||
+			Middle_Seven)
 		{
-			*((byte *)Sueuf_Output_Buffer + Output_Length++) = 0x80 | Middle_Seven;
+			*(Sueuf_Output_Buffer + Output_Length++) = 0x80 | Middle_Seven;
 		}
 
-		*((byte *)Sueuf_Output_Buffer + Output_Length++) = Low_Seven;
+		*(Sueuf_Output_Buffer + Output_Length++) = Low_Seven;
 	}
 
 
@@ -535,11 +564,11 @@ Normalize_Char_To_Sueuf(char * String)
 
 	while (String[Index])
 	{
-		String[Index] &= 0x7F;
+		String[Index] &= Sueuf_Byte_Payload_Mask;
 
 		// For avoiding string break in case of symbol 0x80 - replace it with space
 
-		if (!String[Index])
+		if (String[Index] == 0)
 		{
 			String[Index] = ' ';
 		}
@@ -645,7 +674,7 @@ Sueuf_Search(const byte * Sueuf_String, const byte * Sueuf_Search)
 
 		// If previous byte has 0 in highest bit - found sequence is on the multibyte sequence boundary - we found
 
-		if (!(*(Result - 1) & 0x80))
+		if (Highest_Bit_Of_The_Byte_Is_Zero(*(Result - 1)))
 		{
 			return Result;
 		}
@@ -657,7 +686,7 @@ Sueuf_Search(const byte * Sueuf_String, const byte * Sueuf_Search)
 
 		Current = Result + 1;
 
-		if ((uint)(Current - (byte *)Sueuf_String) >= String_Length_In_Bytes)
+		if ((uint)(Current - Sueuf_String) >= String_Length_In_Bytes)
 		{
 			return null;
 		}

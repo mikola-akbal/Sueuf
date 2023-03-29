@@ -64,6 +64,11 @@ extern "C" uint Sueuf_Length_In_Bytes(const byte * Sueuf_String);
 /// <summary>
 /// Returns length of Sueuf-string in symbols
 /// </summary>
+/// 
+/// <remarks>
+/// Sueuf_String must point on first byte of symbol sequence,
+/// or else algorithm can return wrong value.
+/// </remarks>
 extern "C" uint Sueuf_Length_In_Symbols(const byte * Sueuf_String);
 
 
