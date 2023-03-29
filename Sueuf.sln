@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.32126.317
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Sueuf.Development", "Sueuf.Development\Sueuf.Development.vcxproj", "{70DFE9E1-B7B8-4BEC-9864-6568E254B771}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Sueuf.Editor", "Sueuf.Editor\Sueuf.Editor.vcxproj", "{45FC80AB-AA8C-45BC-86E7-3D974F4CDF31}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -21,6 +23,14 @@ Global
 		{70DFE9E1-B7B8-4BEC-9864-6568E254B771}.Release|x64.Build.0 = Release|x64
 		{70DFE9E1-B7B8-4BEC-9864-6568E254B771}.Release|x86.ActiveCfg = Release|Win32
 		{70DFE9E1-B7B8-4BEC-9864-6568E254B771}.Release|x86.Build.0 = Release|Win32
+		{45FC80AB-AA8C-45BC-86E7-3D974F4CDF31}.Debug|x64.ActiveCfg = Debug|x64
+		{45FC80AB-AA8C-45BC-86E7-3D974F4CDF31}.Debug|x64.Build.0 = Debug|x64
+		{45FC80AB-AA8C-45BC-86E7-3D974F4CDF31}.Debug|x86.ActiveCfg = Debug|Win32
+		{45FC80AB-AA8C-45BC-86E7-3D974F4CDF31}.Debug|x86.Build.0 = Debug|Win32
+		{45FC80AB-AA8C-45BC-86E7-3D974F4CDF31}.Release|x64.ActiveCfg = Release|x64
+		{45FC80AB-AA8C-45BC-86E7-3D974F4CDF31}.Release|x64.Build.0 = Release|x64
+		{45FC80AB-AA8C-45BC-86E7-3D974F4CDF31}.Release|x86.ActiveCfg = Release|Win32
+		{45FC80AB-AA8C-45BC-86E7-3D974F4CDF31}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
