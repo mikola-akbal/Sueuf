@@ -22,7 +22,7 @@
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{70dfe9e1-b7b8-4bec-9864-6568e254b771}</ProjectGuid>
-    <RootNamespace>SueufUtf8Compare</RootNamespace>
+    <RootNamespace>SueufDevelopment</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -140,7 +140,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Sueuf.Utf-8.Compare.cpp" />
+    <ClCompile Include="Sueuf.Development.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\executable.cpp" />
     <ClCompile Include="units\files.cpp" />

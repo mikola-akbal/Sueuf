@@ -7,7 +7,7 @@
     <Filter Include="units\strings.amd64">
       <UniqueIdentifier>{f39654fd-7459-49b2-9a03-0be634278635}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Sueuf.Utf-8.Compare">
+    <Filter Include="Sueuf.Development">
       <UniqueIdentifier>{08627a7a-877d-4ea7-9a00-b78106593f01}</UniqueIdentifier>
     </Filter>
     <Filter Include="units\Sueuf.amd64">
@@ -39,8 +39,8 @@
     <ClCompile Include="units\memory.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="Sueuf.Utf-8.Compare.cpp">
-      <Filter>Sueuf.Utf-8.Compare</Filter>
+    <ClCompile Include="Sueuf.Development.cpp">
+      <Filter>Sueuf.Development</Filter>
     </ClCompile>
     <ClCompile Include="units\Sueuf.cpp">
       <Filter>units</Filter>
