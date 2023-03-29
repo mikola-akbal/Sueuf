@@ -13,6 +13,12 @@
     <Filter Include="units\Sueuf.amd64">
       <UniqueIdentifier>{1773f3bb-811f-475d-9142-9a57c0438c88}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Sueuf_Test">
+      <UniqueIdentifier>{c41f4d41-b15a-4b5b-8caa-dcc8294aabf5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sueuf_Test\Sueuf.amd64">
+      <UniqueIdentifier>{c63231c6-3816-408f-b4c5-0d13def46a16}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="units\errors.cpp">
@@ -43,6 +49,15 @@
       <Filter>Sueuf.Development</Filter>
     </ClCompile>
     <ClCompile Include="units\Sueuf.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="Sueuf_Test\Sueuf_Length_In_Bytes_Realization_Equality.cpp">
+      <Filter>Sueuf_Test</Filter>
+    </ClCompile>
+    <ClCompile Include="Sueuf_Test\Sueuf_Test.cpp">
+      <Filter>Sueuf_Test</Filter>
+    </ClCompile>
+    <ClCompile Include="units\Random_Buffer.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -80,6 +95,15 @@
     <ClInclude Include="units\Sueuf.h">
       <Filter>units</Filter>
     </ClInclude>
+    <ClInclude Include="Sueuf_Test\Sueuf_Length_In_Bytes_Realization_Equality.h">
+      <Filter>Sueuf_Test</Filter>
+    </ClInclude>
+    <ClInclude Include="Sueuf_Test\Sueuf_Test.h">
+      <Filter>Sueuf_Test</Filter>
+    </ClInclude>
+    <ClInclude Include="units\Random_Buffer.h">
+      <Filter>units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <MASM Include="units\strings.amd64\memcpy.wrapped.asm">
@@ -105,6 +129,9 @@
     </MASM>
     <MASM Include="units\Sueuf.amd64\Sueuf_Length_In_Symbols.asm">
       <Filter>units\Sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="Sueuf_Test\Sueuf.amd64\Sueuf_Length_In_Bytes_amd64.asm">
+      <Filter>Sueuf_Test\Sueuf.amd64</Filter>
     </MASM>
   </ItemGroup>
   <ItemGroup>

@@ -141,23 +141,29 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Sueuf.Development.cpp" />
+    <ClCompile Include="Sueuf_Test\Sueuf_Length_In_Bytes_Realization_Equality.cpp" />
+    <ClCompile Include="Sueuf_Test\Sueuf_Test.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\executable.cpp" />
     <ClCompile Include="units\files.cpp" />
     <ClCompile Include="units\memory.cpp" />
     <ClCompile Include="units\mutex.cpp" />
+    <ClCompile Include="units\Random_Buffer.cpp" />
     <ClCompile Include="units\strings.cpp" />
     <ClCompile Include="units\Sueuf.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Sueuf_Test\Sueuf_Length_In_Bytes_Realization_Equality.h" />
+    <ClInclude Include="Sueuf_Test\Sueuf_Test.h" />
     <ClInclude Include="units\errors.h" />
     <ClInclude Include="units\executable.h" />
     <ClInclude Include="units\files.h" />
     <ClInclude Include="units\generic.h" />
     <ClInclude Include="units\memory.h" />
     <ClInclude Include="units\mutex.h" />
+    <ClInclude Include="units\Random_Buffer.h" />
     <ClInclude Include="units\strings.h" />
     <ClInclude Include="units\Sueuf.h" />
     <ClInclude Include="units\targetver.h" />
@@ -165,6 +171,7 @@
     <ClInclude Include="units\time.h" />
   </ItemGroup>
   <ItemGroup>
+    <MASM Include="Sueuf_Test\Sueuf.amd64\Sueuf_Length_In_Bytes_amd64.asm" />
     <MASM Include="units\strings.amd64\memcpy.wrapped.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>

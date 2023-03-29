@@ -1,18 +1,25 @@
 ﻿#include <iostream>
 
+#include "Sueuf_Test\Sueuf_Test.h"
+
 
 
 
 int main()
 {
-    std::cout << "SUEUF - UTF-8 Compare\n\n";
+	std::cout << "Sueuf Development\n\n";
 
 
 
 
-    // Wait for any input - to leave console window opened
+	Sueuf_Test();
 
-    int Variable;
 
-    std::cin >> Variable;
+
+
+	// Wait for any input - to leave console window opened
+
+	int Variable;
+
+	std::cin >> Variable;
 }
