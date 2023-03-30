@@ -60,7 +60,7 @@
 /// Sueuf_String must point on first byte of symbol sequence,
 /// or else algorithm can return wrong value.
 /// </remarks>
-extern "C" uint Sueuf_Length_In_Bytes(const byte * Sueuf_String);
+extern "C" uint Sueuf_Length_In_Bytes(readonly byte * Sueuf_String);
 
 
 
@@ -73,7 +73,7 @@ extern "C" uint Sueuf_Length_In_Bytes(const byte * Sueuf_String);
 /// Sueuf_String must point on first byte of symbol sequence,
 /// or else algorithm can return wrong value.
 /// </remarks>
-extern "C" uint Sueuf_Length_In_Symbols(const byte * Sueuf_String);
+extern "C" uint Sueuf_Length_In_Symbols(readonly byte * Sueuf_String);
 
 
 
@@ -89,7 +89,7 @@ extern "C" uint Sueuf_Length_In_Symbols(const byte * Sueuf_String);
 /// 
 /// Always (if Output_Buffer_Length > 0) null-terminates output string.
 /// </summary>
-bool Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buffer, const uint Output_Buffer_Length);
+bool Convert_Sueuf_To_Utf_16_Le(readonly byte * Input_Sueuf_String, wchar_t * Output_Buffer, readonly uint Output_Buffer_Length);
 
 
 
@@ -105,7 +105,7 @@ bool Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Outpu
 /// 
 /// Always (if Output_Buffer_Length > 0) null-terminates output string.
 /// </summary>
-bool Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buffer, const uint Output_Buffer_Length);
+bool Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Output_Buffer, readonly uint Output_Buffer_Length);
 
 
 
@@ -136,7 +136,7 @@ proc Normalize_Char_To_Sueuf(char * String);
 /// 
 /// Always null-terminates string (if Sueuf_Length_In_Bytes(Sueuf_Destination) < Destination_Buffer_Length).
 /// </summary>
-bool Sueuf_Append(byte * Sueuf_Destination, const uint Destination_Buffer_Length, const byte * Sueuf_Append);
+bool Sueuf_Append(byte * Sueuf_Destination, readonly uint Destination_Buffer_Length, readonly byte * Sueuf_Append);
 
 
 
@@ -149,4 +149,4 @@ bool Sueuf_Append(byte * Sueuf_Destination, const uint Destination_Buffer_Length
 /// Search respects multibyte symbol sequence wholeness -
 /// symbols are not breaked, search gives pointers only to first byte of multibyte sequence.
 /// </summary>
-byte * Sueuf_Search(const byte * Sueuf_String, const byte * Sueuf_Search);
+byte * Sueuf_Search(readonly byte * Sueuf_String, readonly byte * Sueuf_Search);

@@ -11,24 +11,6 @@
 
 
 /// <summary>
-/// true  - if highest bit of the Byte is zero.
-/// false - if highest bit of the Byte is one.
-/// </summary>
-#define Highest_Bit_Of_The_Byte_Is_Zero(Byte) (((Byte) & 0x80) == 0)
-
-
-
-
-/// <summary>
-/// true  - if highest bit of the Byte is one.
-/// false - if highest bit of the Byte is zero.
-/// </summary>
-#define Highest_Bit_Of_The_Byte_Is_One(Byte) (((Byte) & 0x80) != 0)
-
-
-
-
-/// <summary>
 /// Sueuf
 /// </summary>
 namespace Sueuf
@@ -54,14 +36,26 @@ namespace Sueuf
 
 
 
-		///// <summary>
-		///// Returns true, if highest bit of the Byte is zero.
-		///// false - if highest bit of the Byte is one.
-		///// </summary>
-		//inlay bool Is_Last(byte Byte)
-		//{
+		/// <summary>
+		/// Returns  true, if highest bit of Sueuf byte is zero.
+		/// Returns false, if highest bit of Sueuf byte is one.
+		/// </summary>
+		inlay bool Highest_Bit_Is_Zero(byte Byte)
+		{
+			return (((Byte) & 0x80) == 0);
+		}
 
-		//}
+
+
+
+		/// <summary>
+		/// Returns  true, if highest bit of Sueuf byte is one.
+		/// Returns false, if highest bit of Sueuf byte is zero.
+		/// </summary>
+		inlay bool Highest_Bit_Is_One(byte Byte)
+		{
+			return (((Byte) & 0x80) != 0);
+		}
 	}
 }
 
@@ -76,7 +70,7 @@ namespace Utf_16
 	/// <summary>
 	/// Maximal code value that UTF-16 can represent
 	/// </summary>
-	static const uint32 Maximal_Code_Value = 0x10FFFF;
+	static readonly uint32 Maximal_Code_Value = 0x10FFFF;
 
 
 
@@ -89,7 +83,7 @@ namespace Utf_16
 		/// <summary>
 		/// UTF-16 surrogate pair diapason begin
 		/// </summary>
-		static const uint16 Diapason_Begin = 0xD800;
+		static readonly uint16 Diapason_Begin = 0xD800;
 
 
 
@@ -97,7 +91,7 @@ namespace Utf_16
 		/// <summary>
 		/// UTF-16 surrogate pair diapason end
 		/// </summary>
-		static const uint16 Diapason_End = 0xDFFF;
+		static readonly uint16 Diapason_End = 0xDFFF;
 
 
 
@@ -111,7 +105,7 @@ namespace Utf_16
 		/// Codes lower this value are represented by single UTF-16 symbol.
 		/// There is no sense to keep this offset in surrogate pair - it takes bit place.
 		/// <remarks>
-		static const uint32 Code_Offset = 0x10000;
+		static readonly uint32 Code_Offset = 0x10000;
 
 
 
@@ -124,7 +118,7 @@ namespace Utf_16
 			/// <summary>
 			/// Bits of payload in UTF-16 surrogate pair symbol
 			/// </summary>
-			static const uint8 Bits_Of_Payload = 10;
+			static readonly uint8 Bits_Of_Payload = 10;
 
 
 
@@ -132,7 +126,7 @@ namespace Utf_16
 			/// <summary>
 			/// Payload mask of UTF-16 surrogate pair symbol - low 10 bits of UTF-16 symbol is payload
 			/// </summary>
-			static const uint16 Payload_Mask = 0x03FF;
+			static readonly uint16 Payload_Mask = 0x03FF;
 
 
 
@@ -145,7 +139,7 @@ namespace Utf_16
 				/// <summary>
 				/// UTF-16 surrogate pair high symbol diapason begin
 				/// </summary>
-				static const uint16 Diapason_Begin = 0xD800;
+				static readonly uint16 Diapason_Begin = 0xD800;
 
 
 
@@ -153,7 +147,7 @@ namespace Utf_16
 				/// <summary>
 				/// UTF-16 surrogate pair high symbol diapason end
 				/// </summary>
-				static const uint16 Diapason_End = 0xDBFF;
+				static readonly uint16 Diapason_End = 0xDBFF;
 			}
 
 
@@ -167,7 +161,7 @@ namespace Utf_16
 				/// <summary>
 				/// UTF-16 surrogate pair low symbol diapason begin
 				/// </summary>
-				static const uint16 Diapason_Begin = 0xDC00;
+				static readonly uint16 Diapason_Begin = 0xDC00;
 
 
 
@@ -175,7 +169,7 @@ namespace Utf_16
 				/// <summary>
 				/// UTF-16 surrogate pair low symbol diapason end
 				/// </summary>
-				static const uint16 Diapason_End = 0xDFFF;
+				static readonly uint16 Diapason_End = 0xDFFF;
 			}
 		}
 	}
@@ -192,9 +186,9 @@ namespace Utf_16
 
 extern "C"
 uint
-Sueuf_Length_In_Bytes(const byte * Sueuf_String)
+Sueuf_Length_In_Bytes(readonly byte * Sueuf_String)
 {
-	const byte * Current_Pointer = Sueuf_String;
+	readonly byte * Current_Pointer = Sueuf_String;
 
 	byte Current_Byte = *Current_Pointer;
 
@@ -268,7 +262,7 @@ Sueuf_Length_In_Bytes(const byte * Sueuf_String)
 /// </remarks>
 extern "C"
 uint
-Sueuf_Length_In_Symbols(const byte * Sueuf_String)
+Sueuf_Length_In_Symbols(readonly byte * Sueuf_String)
 {
 	uint Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
 
@@ -303,7 +297,7 @@ Sueuf_Length_In_Symbols(const byte * Sueuf_String)
 
 
 bool
-Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buffer, const uint Output_Buffer_Length)
+Convert_Sueuf_To_Utf_16_Le(readonly byte * Input_Sueuf_String, wchar_t * Output_Buffer, readonly uint Output_Buffer_Length)
 {
 	if (Output_Buffer_Length == 0)
 	{
@@ -358,7 +352,7 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 		while (true)
 		{
-			if (Highest_Bit_Of_The_Byte_Is_Zero(*(Input_Sueuf_String + Last_Byte_Index)))
+			if (Sueuf::Byte::Highest_Bit_Is_Zero(*(Input_Sueuf_String + Last_Byte_Index)))
 			{
 				break;
 			}
@@ -538,7 +532,7 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 
 bool
-Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buffer, const uint Output_Buffer_Length)
+Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Output_Buffer, readonly uint Output_Buffer_Length)
 {
 	if (Output_Buffer_Length == 0)
 	{
@@ -751,7 +745,7 @@ Normalize_Char_To_Sueuf(char * String)
 
 
 bool
-Sueuf_Append(byte * Sueuf_Destination, const uint Destination_Buffer_Length, const byte * Sueuf_Append)
+Sueuf_Append(byte * Sueuf_Destination, readonly uint Destination_Buffer_Length, readonly byte * Sueuf_Append)
 {
 	uint Destination_Length = Sueuf_Length_In_Bytes(Sueuf_Destination);
 
@@ -809,7 +803,7 @@ Sueuf_Append(byte * Sueuf_Destination, const uint Destination_Buffer_Length, con
 
 
 byte *
-Sueuf_Search(const byte * Sueuf_String, const byte * Sueuf_Search)
+Sueuf_Search(readonly byte * Sueuf_String, readonly byte * Sueuf_Search)
 {
 	uint String_Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
 
@@ -818,7 +812,7 @@ Sueuf_Search(const byte * Sueuf_String, const byte * Sueuf_Search)
 
 
 
-	const byte * Current = Sueuf_String;
+	readonly byte * Current = Sueuf_String;
 
 	while (true)
 	{
@@ -844,7 +838,7 @@ Sueuf_Search(const byte * Sueuf_String, const byte * Sueuf_Search)
 
 		// If previous byte has 0 in highest bit - found sequence is on the multibyte sequence boundary - we found
 
-		if (Highest_Bit_Of_The_Byte_Is_Zero(*(Result - 1)))
+		if (Sueuf::Byte::Highest_Bit_Is_Zero(*(Result - 1)))
 		{
 			return Result;
 		}

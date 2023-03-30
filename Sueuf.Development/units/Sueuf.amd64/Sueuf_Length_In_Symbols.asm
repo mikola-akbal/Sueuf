@@ -1,6 +1,6 @@
 ; This code is submitted to public domain by author - Mikola Akbal, 2023
 
-; extern "C" uint Sueuf_Length_In_Bytes(const byte * Sueuf_String);
+; extern "C" uint Sueuf_Length_In_Bytes(readonly byte * Sueuf_String);
 EXTERN Sueuf_Length_In_Bytes: PROC
 
 _DATA SEGMENT
@@ -9,7 +9,7 @@ _DATA ENDS
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; extern "C" uint Sueuf_Length_In_Symbols(const byte * Sueuf_String);
+; extern "C" uint Sueuf_Length_In_Symbols(readonly byte * Sueuf_String);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 	PUBLIC Sueuf_Length_In_Symbols
 	Sueuf_Length_In_Symbols PROC
