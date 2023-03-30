@@ -29,9 +29,41 @@
 
 
 /// <summary>
-/// Sueuf byte payload mask - low 7 bits of byte is payload
+/// Sueuf
 /// </summary>
-#define Sueuf_Byte_Payload_Mask (0x7F)
+namespace Sueuf
+{
+	/// <summary>
+	/// Byte of Sueuf
+	/// </summary>
+	namespace Byte
+	{
+		/// <summary>
+		/// Bits of payload in Sueuf byte
+		/// </summary>
+		static const uint8 Bits_Of_Payload = 7;
+
+
+
+
+		/// <summary>
+		/// Sueuf byte payload mask - low 7 bits of byte is payload
+		/// </summary>
+		static const uint8 Payload_Mask = 0x7F;
+
+
+
+
+		///// <summary>
+		///// Returns true, if highest bit of the Byte is zero.
+		///// false - if highest bit of the Byte is one.
+		///// </summary>
+		//inlay bool Is_Last(byte Byte)
+		//{
+
+		//}
+	}
+}
 
 
 
@@ -44,7 +76,7 @@ namespace Utf_16
 	/// <summary>
 	/// Maximal code value that UTF-16 can represent
 	/// </summary>
-	static const uint Maximal_Code_Value = 0x10FFFF;
+	static const uint32 Maximal_Code_Value = 0x10FFFF;
 
 
 
@@ -57,7 +89,7 @@ namespace Utf_16
 		/// <summary>
 		/// UTF-16 surrogate pair diapason begin
 		/// </summary>
-		static const uint Diapason_Begin = 0xD800;
+		static const uint16 Diapason_Begin = 0xD800;
 
 
 
@@ -65,7 +97,7 @@ namespace Utf_16
 		/// <summary>
 		/// UTF-16 surrogate pair diapason end
 		/// </summary>
-		static const uint Diapason_End = 0xDFFF;
+		static const uint16 Diapason_End = 0xDFFF;
 
 
 
@@ -79,50 +111,72 @@ namespace Utf_16
 		/// Codes lower this value are represented by single UTF-16 symbol.
 		/// There is no sense to keep this offset in surrogate pair - it takes bit place.
 		/// <remarks>
-		static const uint Code_Offset = 0x10000;
+		static const uint32 Code_Offset = 0x10000;
 
 
 
 
 		/// <summary>
-		/// UTF-16 surrogate pair high symbol
+		/// UTF-16 surrogate pair symbol
 		/// </summary>
-		namespace High_Symbol
+		namespace Symbol
 		{
 			/// <summary>
-			/// UTF-16 surrogate pair high symbol diapason begin
+			/// Bits of payload in UTF-16 surrogate pair symbol
 			/// </summary>
-			static const uint Diapason_Begin = 0xD800;
+			static const uint8 Bits_Of_Payload = 10;
 
 
 
 
 			/// <summary>
-			/// UTF-16 surrogate pair high symbol diapason end
+			/// Payload mask of UTF-16 surrogate pair symbol - low 10 bits of UTF-16 symbol is payload
 			/// </summary>
-			static const uint Diapason_End = 0xDBFF;
-		}
-
-
-
-
-		/// <summary>
-		/// UTF-16 surrogate pair low symbol
-		/// </summary>
-		namespace Low_Symbol
-		{
-			/// <summary>
-			/// UTF-16 surrogate pair low symbol diapason begin
-			/// </summary>
-			static const uint Diapason_Begin = 0xDC00;
+			static const uint16 Payload_Mask = 0x03FF;
 
 
 
 
 			/// <summary>
-			/// UTF-16 surrogate pair low symbol diapason end
+			/// UTF-16 surrogate pair high symbol
 			/// </summary>
-			static const uint Diapason_End = 0xDFFF;
+			namespace High
+			{
+				/// <summary>
+				/// UTF-16 surrogate pair high symbol diapason begin
+				/// </summary>
+				static const uint16 Diapason_Begin = 0xD800;
+
+
+
+
+				/// <summary>
+				/// UTF-16 surrogate pair high symbol diapason end
+				/// </summary>
+				static const uint16 Diapason_End = 0xDBFF;
+			}
+
+
+
+
+			/// <summary>
+			/// UTF-16 surrogate pair low symbol
+			/// </summary>
+			namespace Low
+			{
+				/// <summary>
+				/// UTF-16 surrogate pair low symbol diapason begin
+				/// </summary>
+				static const uint16 Diapason_Begin = 0xDC00;
+
+
+
+
+				/// <summary>
+				/// UTF-16 surrogate pair low symbol diapason end
+				/// </summary>
+				static const uint16 Diapason_End = 0xDFFF;
+			}
 		}
 	}
 }
@@ -348,9 +402,9 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 		{
 			// Algorithm is very simple
 
-			Code <<= 7;
+			Code <<= Sueuf::Byte::Bits_Of_Payload;
 
-			Code |= *(Input_Sueuf_String + Input_Byte_Index + Index) & Sueuf_Byte_Payload_Mask;
+			Code |= *(Input_Sueuf_String + Input_Byte_Index + Index) & Sueuf::Byte::Payload_Mask;
 		}
 
 
@@ -420,6 +474,8 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 		{
 			error("Convert_Sueuf_To_Utf_16_Le() - there is no more space in output buffer");
 
+			// Finish processing
+
 			Result = false;
 
 			break;
@@ -440,9 +496,9 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 		{
 			uint32 Code_Without_Offset = Code - Utf_16::Surrogate_Pair::Code_Offset;
 
-			uint16 High = (uint16)(Code_Without_Offset >> 10 & 0x03FF) + Utf_16::Surrogate_Pair::High_Symbol::Diapason_Begin;
+			uint16 High = (uint16)(Code_Without_Offset >> Utf_16::Surrogate_Pair::Symbol::Bits_Of_Payload & Utf_16::Surrogate_Pair::Symbol::Payload_Mask) + Utf_16::Surrogate_Pair::Symbol::High::Diapason_Begin;
 
-			uint16 Low  = (uint16)(Code_Without_Offset       & 0x03FF) + Utf_16::Surrogate_Pair::Low_Symbol::Diapason_Begin;
+			uint16 Low  = (uint16)(Code_Without_Offset													  & Utf_16::Surrogate_Pair::Symbol::Payload_Mask) + Utf_16::Surrogate_Pair::Symbol::Low ::Diapason_Begin;
 
 
 
@@ -508,43 +564,55 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 
 
 	/// <summary>
-	/// Count of bytes already written to output
+	/// Count of bytes already written to Sueuf output buffer
 	/// </summary>
 	uint Output_Length = 0;
 
 
 
 
-	for (uint Index = 0; Index < Input_String_Length_In_Wchar_T_Symbols; Index++)
+	for (uint Wchar_T_Symbol_Index = 0; Wchar_T_Symbol_Index < Input_String_Length_In_Wchar_T_Symbols; Wchar_T_Symbol_Index++)
 	{
-		wchar_t Current = Input_String[Index];
+		wchar_t Current_Wchar_T_Symbol = Input_String[Wchar_T_Symbol_Index];
+
+
+
 
 		uint32 Code;
 
-		// Regular
-		if (Current < Utf_16::Surrogate_Pair::Diapason_Begin ||
-			Current > Utf_16::Surrogate_Pair::Diapason_End)
+		// Regular - code is represented by single UTF-16 symbol
+		if (Current_Wchar_T_Symbol < Utf_16::Surrogate_Pair::Diapason_Begin ||
+			Current_Wchar_T_Symbol > Utf_16::Surrogate_Pair::Diapason_End)
 		{
-			Code = Current;
+			Code = Current_Wchar_T_Symbol;
 		}
-		// Surrogate pair
+		// Code is represented by surrogate pair
 		else
 		{
-			uint16 High = Current;
+			// High symbol comes first
 
-			if (!(High >= Utf_16::Surrogate_Pair::High_Symbol::Diapason_Begin &&
-				  High <= Utf_16::Surrogate_Pair::High_Symbol::Diapason_End))
+			uint16 High_Symbol = Current_Wchar_T_Symbol;
+
+			if (!(High_Symbol >= Utf_16::Surrogate_Pair::Symbol::High::Diapason_Begin &&
+				  High_Symbol <= Utf_16::Surrogate_Pair::Symbol::High::Diapason_End))
 			{
-				error_hexadecimal("Convert_Utf_16_Le_To_Sueuf() - wrong high symbol of surrogate pair. High = ", High);
+				error_hexadecimal("Convert_Utf_16_Le_To_Sueuf() - wrong high symbol of surrogate pair. High_Symbol = ", High_Symbol);
+
+				// Omit this symbol
 
 				Result = false;
 
 				continue;
 			}
 
-			if (Index + 1 >= Input_String_Length_In_Wchar_T_Symbols)
+
+
+
+			if (Wchar_T_Symbol_Index + 1 >= Input_String_Length_In_Wchar_T_Symbols)
 			{
 				error("Convert_Utf_16_Le_To_Sueuf() - last surrogate symbol is corrupted");
+
+				// Finish processing
 
 				Result = false;
 
@@ -554,12 +622,14 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 
 
 
-			uint16 Low = Input_String[Index + 1];
+			uint16 Low_Symbol = Input_String[Wchar_T_Symbol_Index + 1];
 
-			if (!(Low >= Utf_16::Surrogate_Pair::Low_Symbol::Diapason_Begin &&
-				  Low <= Utf_16::Surrogate_Pair::Low_Symbol::Diapason_End))
+			if (!(Low_Symbol >= Utf_16::Surrogate_Pair::Symbol::Low::Diapason_Begin &&
+				  Low_Symbol <= Utf_16::Surrogate_Pair::Symbol::Low::Diapason_End))
 			{
-				error_hexadecimal("Convert_Utf_16_Le_To_Sueuf() - wrong Low symbol of surrogate pair. Low = ", Low);
+				error_hexadecimal("Convert_Utf_16_Le_To_Sueuf() - wrong Low symbol of surrogate pair. Low_Symbol = ", Low_Symbol);
+
+				// Omit this symbol
 
 				Result = false;
 
@@ -569,48 +639,54 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 
 
 
-			Code = (((uint32)High - Utf_16::Surrogate_Pair::High_Symbol::Diapason_Begin) << 10) + (Low - Utf_16::Surrogate_Pair::Low_Symbol::Diapason_Begin) + Utf_16::Surrogate_Pair::Code_Offset;
+			Code = (((uint32)High_Symbol - Utf_16::Surrogate_Pair::Symbol::High::Diapason_Begin) << Utf_16::Surrogate_Pair::Symbol::Bits_Of_Payload) + (Low_Symbol - Utf_16::Surrogate_Pair::Symbol::Low::Diapason_Begin) + Utf_16::Surrogate_Pair::Code_Offset;
 
-			Index++;
+
+
+
+			// Move index additionally forward because of surrogate pair
+
+			Wchar_T_Symbol_Index++;
 		}
 
 
 
 
-		/*	Maximum code value from UTF-16 can be: 0x0010FFFF = 0000.0000.0001.0000.1111.1111.1111.1111
-		 *	Only 21 lowest bits are significant - are mapped to 7-7-7 bits of Sueuf
-		*/
+		// Maximal code value from UTF-16 can be: 0x0010FFFF = 0000.0000.0001.0000.1111.1111.1111.1111
+		// Only 21 lowest bits are significant - they are mapped to 7-7-7 bits of Sueuf
 
-		byte   High_Seven = (byte)((Code >> 14) & 0x0000007F);
+		byte   High_Seven = (byte)(Code >> (2 * Sueuf::Byte::Bits_Of_Payload)) & Sueuf::Byte::Payload_Mask;
 
-		byte Middle_Seven = (byte)((Code >>  7) & 0x0000007F);
+		byte Middle_Seven = (byte)(Code >>		Sueuf::Byte::Bits_Of_Payload ) & Sueuf::Byte::Payload_Mask;
 
-		byte    Low_Seven = (byte)( Code        & 0x0000007F);
-
+		byte	Low_Seven = (byte) Code										   & Sueuf::Byte::Payload_Mask;
 
 
 
-		uint Count;
 
-		if (High_Seven)
+		uint Count_Of_Sueuf_Bytes;
+
+		if (High_Seven != 0)
 		{
-			Count = 3;
+			Count_Of_Sueuf_Bytes = 3;
 		}
-		else if (Middle_Seven)
+		else if (Middle_Seven != 0)
 		{
-			Count = 2;
+			Count_Of_Sueuf_Bytes = 2;
 		}
 		else
 		{
-			Count = 1;
+			Count_Of_Sueuf_Bytes = 1;
 		}
 
 
 
 
-		if (Output_Length + Count + 1 > Output_Buffer_Length)
+		if (Output_Length + Count_Of_Sueuf_Bytes + 1 > Output_Buffer_Length)
 		{
 			error("Convert_Utf_16_Le_To_Sueuf() - there is no more space in output buffer");
+
+			// Finish processing
 
 			Result = false;
 
@@ -620,9 +696,11 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 
 
 
-		if (High_Seven)
+		if (High_Seven != 0)
 		{
-			*(Sueuf_Output_Buffer + Output_Length++) = 0x80 | High_Seven;
+			*(Sueuf_Output_Buffer + Output_Length) = 0x80 | High_Seven;
+
+			Output_Length++;
 		}
 
 		if (High_Seven ||
@@ -656,7 +734,7 @@ Normalize_Char_To_Sueuf(char * String)
 
 	while (String[Index])
 	{
-		String[Index] &= Sueuf_Byte_Payload_Mask;
+		String[Index] &= Sueuf::Byte::Payload_Mask;
 
 		// For avoiding string break in case of symbol 0x80 - replace it with space
 
