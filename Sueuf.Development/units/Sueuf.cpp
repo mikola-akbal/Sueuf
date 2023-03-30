@@ -36,6 +36,100 @@
 
 
 
+/// <summary>
+/// UTF-16
+/// </summary>
+namespace Utf_16
+{
+	/// <summary>
+	/// Maximal code value that UTF-16 can represent
+	/// </summary>
+	static const uint Maximal_Code_Value = 0x10FFFF;
+
+
+
+
+	/// <summary>
+	/// UTF-16 surrogate pair
+	/// </summary>
+	namespace Surrogate_Pair
+	{
+		/// <summary>
+		/// UTF-16 surrogate pair diapason begin
+		/// </summary>
+		static const uint Diapason_Begin = 0xD800;
+
+
+
+
+		/// <summary>
+		/// UTF-16 surrogate pair diapason end
+		/// </summary>
+		static const uint Diapason_End = 0xDFFF;
+
+
+
+
+		/// <summary>
+		/// Offset that is used in code representation in surrogate pair
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// Surrogate pair contains code that is offset from this value.
+		/// Codes lower this value are represented by single UTF-16 symbol.
+		/// There is no sense to keep this offset in surrogate pair - it takes bit place.
+		/// <remarks>
+		static const uint Code_Offset = 0x10000;
+
+
+
+
+		/// <summary>
+		/// UTF-16 surrogate pair high symbol
+		/// </summary>
+		namespace High_Symbol
+		{
+			/// <summary>
+			/// UTF-16 surrogate pair high symbol diapason begin
+			/// </summary>
+			static const uint Diapason_Begin = 0xD800;
+
+
+
+
+			/// <summary>
+			/// UTF-16 surrogate pair high symbol diapason end
+			/// </summary>
+			static const uint Diapason_End = 0xDBFF;
+		}
+
+
+
+
+		/// <summary>
+		/// UTF-16 surrogate pair low symbol
+		/// </summary>
+		namespace Low_Symbol
+		{
+			/// <summary>
+			/// UTF-16 surrogate pair low symbol diapason begin
+			/// </summary>
+			static const uint Diapason_Begin = 0xDC00;
+
+
+
+
+			/// <summary>
+			/// UTF-16 surrogate pair low symbol diapason end
+			/// </summary>
+			static const uint Diapason_End = 0xDFFF;
+		}
+	}
+}
+
+
+
+
 #if defined(_M_AMD64)
 
 	/* Realization is in separate assembler module */
@@ -230,7 +324,7 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 
 		// Length of 4 bytes means value of code at least 0x200000.
-		// Maximal value that can contain UTF-16 is 0x10FFFF.
+		// Maximal value that can contain UTF-16 is 0x10FFFF (Utf_16::Maximal_Code_Value).
 
 		if (Symbol_Sequence_Length >= 4)
 		{
@@ -262,9 +356,9 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 
 
-		// Maximal possible value that UTF-16 can contain is 0x10FFFF
+		// Maximal possible value that UTF-16 can contain is 0x10FFFF (Utf_16::Maximal_Code_Value)
 
-		if (Code > 0x10FFFF)
+		if (Code > Utf_16::Maximal_Code_Value)
 		{
 			error_hexadecimal("Convert_Sueuf_To_Utf_16_Le() - Code value is greater than UTF-16 can contain: Code = ", Code);
 
@@ -281,10 +375,10 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 
 		// Codes reserved for surrogate symbols.
-		// It is incorrect - surrogate symbols are used in UTF-16 only.
+		// Symbol with this code is incorrect - surrogate symbols are used in UTF-16 only.
 
-		if (Code >= 0xD800 &&
-			Code <= 0xDFFF)
+		if (Code >= Utf_16::Surrogate_Pair::Diapason_Begin &&
+			Code <= Utf_16::Surrogate_Pair::Diapason_End)
 		{
 			error_hexadecimal("Convert_Sueuf_To_Utf_16_Le() - Code value is reserved for UTF-16 surrogate symbols. Code = ", Code);
 
@@ -344,11 +438,11 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 		// Code is represented by surrogate pair
 		else
 		{
-			uint32 Code_Without_Offset = Code - 0x10000;
+			uint32 Code_Without_Offset = Code - Utf_16::Surrogate_Pair::Code_Offset;
 
-			uint16 High = (uint16)(Code_Without_Offset >> 10 & 0x03FF) + 0xD800;
+			uint16 High = (uint16)(Code_Without_Offset >> 10 & 0x03FF) + Utf_16::Surrogate_Pair::High_Symbol::Diapason_Begin;
 
-			uint16 Low  = (uint16)(Code_Without_Offset       & 0x03FF) + 0xDC00;
+			uint16 Low  = (uint16)(Code_Without_Offset       & 0x03FF) + Utf_16::Surrogate_Pair::Low_Symbol::Diapason_Begin;
 
 
 
@@ -428,8 +522,8 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 		uint32 Code;
 
 		// Regular
-		if (Current < 0xD800 ||
-			Current > 0xDFFF)
+		if (Current < Utf_16::Surrogate_Pair::Diapason_Begin ||
+			Current > Utf_16::Surrogate_Pair::Diapason_End)
 		{
 			Code = Current;
 		}
@@ -438,8 +532,8 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 		{
 			uint16 High = Current;
 
-			if (!(High >= 0xD800 &&
-				  High <= 0xDBFF))
+			if (!(High >= Utf_16::Surrogate_Pair::High_Symbol::Diapason_Begin &&
+				  High <= Utf_16::Surrogate_Pair::High_Symbol::Diapason_End))
 			{
 				error_hexadecimal("Convert_Utf_16_Le_To_Sueuf() - wrong high symbol of surrogate pair. High = ", High);
 
@@ -462,8 +556,8 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 
 			uint16 Low = Input_String[Index + 1];
 
-			if (!(Low >= 0xDC00 &&
-				  Low <= 0xDFFF))
+			if (!(Low >= Utf_16::Surrogate_Pair::Low_Symbol::Diapason_Begin &&
+				  Low <= Utf_16::Surrogate_Pair::Low_Symbol::Diapason_End))
 			{
 				error_hexadecimal("Convert_Utf_16_Le_To_Sueuf() - wrong Low symbol of surrogate pair. Low = ", Low);
 
@@ -475,7 +569,7 @@ Convert_Utf_16_Le_To_Sueuf(const wchar_t * Input_String, byte * Sueuf_Output_Buf
 
 
 
-			Code = (((uint32)High - 0xD800) << 10) + (Low - 0xDC00) + 0x10000;
+			Code = (((uint32)High - Utf_16::Surrogate_Pair::High_Symbol::Diapason_Begin) << 10) + (Low - Utf_16::Surrogate_Pair::Low_Symbol::Diapason_Begin) + Utf_16::Surrogate_Pair::Code_Offset;
 
 			Index++;
 		}
