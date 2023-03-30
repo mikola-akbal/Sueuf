@@ -181,45 +181,64 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 
 	/// <summary>
-	/// Count of symbols already written to output
+	/// Count of wchar_t symbols already written to output
 	/// </summary>
 	uint Output_Length = 0;
 
 
 
 
-	uint Index = 0;
+	/// <summary>
+	/// Byte index in Input_Sueuf_String
+	/// </summary>
+	uint Input_Byte_Index = 0;
 
-	while (Index < Input_Sueuf_String_Length_In_Bytes)
+
+
+
+	while (Input_Byte_Index < Input_Sueuf_String_Length_In_Bytes)
 	{
-		// Finf first symbol in Sueuf sequence
+		/// <summary>
+		/// Index of last byte of current Sueuf symbol multibyte sequence
+		/// </summary>
+		uint Last_Byte_Index = Input_Byte_Index;
 
-		uint First = Index;
+
+
+
+		// Find last byte of current Sueuf symbol multibyte sequence
 
 		while (true)
 		{
-			if (!(*(Input_Sueuf_String + First) & 0x80))
+			if (Highest_Bit_Of_The_Byte_Is_Zero(*(Input_Sueuf_String + Last_Byte_Index)))
 			{
 				break;
 			}
 
-			First++;
+			Last_Byte_Index++;
 		}
 
-		uint Length = First - Index + 1;
+
+
+
+		/// <summary>
+		/// Sueuf symbol multibyte sequence length
+		/// </summary>
+		uint Symbol_Sequence_Length = Last_Byte_Index - Input_Byte_Index + 1;
 
 
 
 
-		// length of 4 bytes means value of code at least 0x200000 - maximum value that can contain UTF-16 is 0x10FFFF
+		// Length of 4 bytes means value of code at least 0x200000.
+		// Maximal value that can contain UTF-16 is 0x10FFFF.
 
-		if (Length >= 4)
+		if (Symbol_Sequence_Length >= 4)
 		{
-			error_uint64("Convert_Sueuf_To_Utf_16_Le() - too long Sueuf symbol found. Length = ", Length);
+			error_uint64("Convert_Sueuf_To_Utf_16_Le() - too long Sueuf symbol found. Symbol_Sequence_Length = ", Symbol_Sequence_Length);
 
 			// Omit this symbol
 
-			Index = First + 1;
+			Input_Byte_Index = Last_Byte_Index + 1;
 
 			Result = false;
 
@@ -231,25 +250,27 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 		uint32 Code = 0;
 
-		for (uint i = 0; i < Length; i++)
+		for (uint Index = 0; Index < Symbol_Sequence_Length; Index++)
 		{
 			// Algorithm is very simple
 
 			Code <<= 7;
 
-			Code |= *(Input_Sueuf_String + Index + i) & 0x7F;
+			Code |= *(Input_Sueuf_String + Input_Byte_Index + Index) & Sueuf_Byte_Payload_Mask;
 		}
 
 
 
 
-		// Maximum possible value that UTF-16 can contain
+		// Maximal possible value that UTF-16 can contain is 0x10FFFF
 
 		if (Code > 0x10FFFF)
 		{
 			error_hexadecimal("Convert_Sueuf_To_Utf_16_Le() - Code value is greater than UTF-16 can contain: Code = ", Code);
 
-			Index = First + 1;
+			// Omit this symbol
+
+			Input_Byte_Index = Last_Byte_Index + 1;
 
 			Result = false;
 
@@ -259,14 +280,17 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 
 
-		// Codes reserved for surrogate symbols - incorrect
+		// Codes reserved for surrogate symbols.
+		// It is incorrect - surrogate symbols are used in UTF-16 only.
 
 		if (Code >= 0xD800 &&
 			Code <= 0xDFFF)
 		{
 			error_hexadecimal("Convert_Sueuf_To_Utf_16_Le() - Code value is reserved for UTF-16 surrogate symbols. Code = ", Code);
 
-			Index = First + 1;
+			// Omit this symbol
+
+			Input_Byte_Index = Last_Byte_Index + 1;
 
 			Result = false;
 
@@ -276,21 +300,29 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 
 
-		// Regular
+		/// <summary>
+		/// Count of UTF-16 symbols that are need for representing this Code value
+		/// </summary>
+		uint Utf_16_Symbols_Count;
+
+
+
+
+		// Regular - code is represented by single UTF-16 symbol
 		if (Code <= 0xFFFF)
 		{
-			Length = 1;
+			Utf_16_Symbols_Count = 1;
 		}
-		// Surrogate pair
+		// Code is represented by surrogate pair
 		else
 		{
-			Length = 2;
+			Utf_16_Symbols_Count = 2;
 		}
 
 
 
 
-		if (Output_Length + Length + 1 > Output_Buffer_Length)
+		if (Output_Length + Utf_16_Symbols_Count + 1 > Output_Buffer_Length)
 		{
 			error("Convert_Sueuf_To_Utf_16_Le() - there is no more space in output buffer");
 
@@ -302,12 +334,14 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 
 
-		// Regular
+		// Regular - code is represented by single UTF-16 symbol
 		if (Code <= 0xFFFF)
 		{
-			Output_Buffer[Output_Length++] = (uint16)Code;
+			Output_Buffer[Output_Length] = (uint16)Code;
+
+			Output_Length++;
 		}
-		// Surrogate pair
+		// Code is represented by surrogate pair
 		else
 		{
 			uint32 Code_Without_Offset = Code - 0x10000;
@@ -319,12 +353,24 @@ Convert_Sueuf_To_Utf_16_Le(const byte * Input_Sueuf_String, wchar_t * Output_Buf
 
 
 
-			Output_Buffer[Output_Length++] = High;
+			Output_Buffer[Output_Length] = High;
 
-			Output_Buffer[Output_Length++] = Low;
+			Output_Length++;
+
+
+
+
+			Output_Buffer[Output_Length] = Low;
+
+			Output_Length++;
 		}
 
-		Index = First + 1;
+
+
+
+		// Move to the next Sueuf symbol
+
+		Input_Byte_Index = Last_Byte_Index + 1;
 	}
 
 

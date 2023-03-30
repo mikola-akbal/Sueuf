@@ -20,7 +20,11 @@
 
 	Network byte order: highest byte is in the first cell of memory.
 
-	Payload (7 bits "xxxxxxx") of first byte in sequence MUST always be non-zero.
+	Low 7 bits ("xxxxxxx") of Sueuf byte is called "payload".
+
+	Payload of first byte in Sueuf symbol multibyte sequence MUST always be non-zero.
+	That is necessary for the most compact presentation of symbol code.
+	That is necessary for estimating the actual length of symbol code in algorithm.
 
 	This encoding is equal to ASCII for symbols with code length up to 7 bits - UTF-8 has the same.
 
@@ -39,7 +43,7 @@
 	multibyte Sueuf symbol sequence. So, you have to check previous byte - it must have 0 in the highest bit.
 	Or it can be first byte of the string.
 
-	To ensure null-terminating of undetermined input Sueuf string you should put 2 (two) zero bytes after
+	To ensure null-termination of undetermined input Sueuf string you should put 2 (two) zero bytes after
 	string.
 
 	Word [Sueuf] is sound of relief. That means simplification of Unicode encoding.
@@ -79,7 +83,7 @@ extern "C" uint Sueuf_Length_In_Symbols(const byte * Sueuf_String);
 /// 
 /// Output_Buffer_Length - in wchar_t symbols.
 /// 
-/// If output buffer is not enough, converts so much symbols as possible, and returns false.
+/// If Output_Buffer is not enough, converts much symbols as possible, and returns false.
 /// 
 /// If corrupted Sueuf symbol is found - omits it, on finish returns false.
 /// 
