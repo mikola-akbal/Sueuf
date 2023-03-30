@@ -7,7 +7,11 @@
 
 
 
-extern "C" uint Sueuf_Length_In_Bytes_amd64(const byte * Sueuf_String);
+#if defined(_M_AMD64)
+
+	extern "C" uint Sueuf_Length_In_Bytes_amd64(const byte * Sueuf_String);
+
+#endif
 
 
 
@@ -96,67 +100,75 @@ Sueuf_Length_In_Bytes_C(const byte * Sueuf_String)
 proc
 Sueuf_Length_In_Bytes_Realization_Equality()
 {
-	std::cout << "Sueuf_Length_In_Bytes() - Realization equality\n\n";
+	#if defined(_M_AMD64)
+
+		std::cout << "Sueuf_Length_In_Bytes() - Realization equality\n\n";
 
 
 
 
-	const uint Number_Of_Iterations = 20000;
+		const uint Number_Of_Iterations = 20000;
 
-	std::cout << "Number_Of_Iterations = " << Number_Of_Iterations << "\n";
-
-
-
-
-	const uint Buffer_Length = 2000;
-
-	std::cout << "Buffer_Length = " << Buffer_Length << " bytes\n";
+		std::cout << "Number_Of_Iterations = " << Number_Of_Iterations << "\n";
 
 
 
 
-	for (uint Index = 0; Index < Number_Of_Iterations; Index++)
-	{
-		byte * Buffer = Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(Buffer_Length);
+		const uint Buffer_Length = 2000;
 
-		if (Buffer == null)
+		std::cout << "Buffer_Length = " << Buffer_Length << " bytes\n";
+
+
+
+
+		for (uint Index = 0; Index < Number_Of_Iterations; Index++)
 		{
-			std::cout << "Exception: Buffer == null\n";
+			byte * Buffer = Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(Buffer_Length);
 
-			return;
+			if (Buffer == null)
+			{
+				std::cout << "Exception: Buffer == null\n";
+
+				return;
+			}
+
+
+
+
+			// Ensure null-termination
+
+			Buffer[Buffer_Length - 1] = 0;
+
+			Buffer[Buffer_Length - 2] = 0;
+
+
+
+
+			uint Length_In_Bytes_C = Sueuf_Length_In_Bytes_C(Buffer);
+
+			uint Length_In_Bytes_amd64 = Sueuf_Length_In_Bytes_amd64(Buffer);
+
+			if (Length_In_Bytes_C != Length_In_Bytes_amd64)
+			{
+				std::cout << "Exception: Length_In_Bytes_C != Length_In_Bytes_amd64\n";
+
+				return;
+			}
+
+
+
+
+			memory_free(Buffer);
 		}
 
 
 
 
-		// Ensure null-termination
+		std::cout << "Done!\n";
 
-		Buffer[Buffer_Length - 1] = 0;
+	#else
 
-		Buffer[Buffer_Length - 2] = 0;
+		std::cout << "Sueuf_Length_In_Bytes() - Realization equality is defined only for amd64\n\n";
 
-
-
-
-		uint Length_In_Bytes_C = Sueuf_Length_In_Bytes_C(Buffer);
-
-		uint Length_In_Bytes_amd64 = Sueuf_Length_In_Bytes_amd64(Buffer);
-
-		if (Length_In_Bytes_C != Length_In_Bytes_amd64)
-		{
-			std::cout << "Exception: Length_In_Bytes_C != Length_In_Bytes_amd64\n";
-
-			return;
-		}
-
-
-
-
-		memory_free(Buffer);
-	}
-
-
-
-
-	std::cout << "Done!\n";
+	#endif
 }
