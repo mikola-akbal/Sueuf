@@ -46,6 +46,9 @@
 	To ensure null-termination of undetermined input Sueuf string you should put 2 (two) zero bytes after
 	string.
 
+	Restricting of Sueuf symbol multibyte sequence length in standards is prohibited.
+	Actual maximal symbol length is defined by actual Unicode table size.
+
 	Word [Sueuf] is sound of relief. That means simplification of Unicode encoding.
 */
 
@@ -106,22 +109,6 @@ bool Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wch
 /// Always (if Output_Buffer_Length > 0) null-terminates output string.
 /// </summary>
 bool Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * readonly Input_Wchar_T_String, byte * readonly Sueuf_Output_Buffer, readonly uint Output_Buffer_Length);
-
-
-
-
-/// <summary>
-/// Converts Sueuf string to UTF-8.
-/// 
-/// Output_Buffer_Length - in bytes.
-/// 
-/// If Output_Buffer is not enough, converts much symbols as possible, and returns false.
-/// 
-/// If corrupted Sueuf symbol is found - omits it, on finish returns false.
-/// 
-/// Always (if Output_Buffer_Length > 0) null-terminates output string.
-/// </summary>
-bool Convert_Sueuf_To_Utf_8(readonly byte * readonly Input_Sueuf_String, byte * readonly Output_Utf_8_Buffer, readonly uint Output_Buffer_Length);
 
 
 
