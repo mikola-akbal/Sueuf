@@ -37,12 +37,29 @@ namespace Sueuf
 
 
 		/// <summary>
+		/// Mask of the highest bit of Sueuf byte
+		/// </summary>
+		static readonly uint8 Highest_Bit_Mask = 0x80;
+
+
+
+
+		/// <summary>
+		/// Byte with highest bit set to one.
+		/// Low 7 bits are set to zeros.
+		/// </summary>
+		static readonly uint8 Highest_Bit_One = 0x80;
+
+
+
+
+		/// <summary>
 		/// Returns  true, if highest bit of Sueuf byte is zero.
 		/// Returns false, if highest bit of Sueuf byte is one.
 		/// </summary>
 		inlay bool Highest_Bit_Is_Zero(readonly byte Byte)
 		{
-			return (((Byte) & 0x80) == 0);
+			return ((Byte & Highest_Bit_Mask) == 0);
 		}
 
 
@@ -54,7 +71,7 @@ namespace Sueuf
 		/// </summary>
 		inlay bool Highest_Bit_Is_One(readonly byte Byte)
 		{
-			return (((Byte) & 0x80) != 0);
+			return ((Byte & Highest_Bit_Mask) != 0);
 		}
 	}
 }
@@ -520,6 +537,8 @@ Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wchar_t 
 
 
 
+	// Place null-termination of wchar_t string
+
 	Output_Buffer[Output_Length] = 0;
 
 
@@ -692,24 +711,35 @@ Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * readonly Input_String, byte * read
 
 		if (High_Seven != 0)
 		{
-			*(Sueuf_Output_Buffer + Output_Length) = 0x80 | High_Seven;
+			*(Sueuf_Output_Buffer + Output_Length) = Sueuf::Byte::Highest_Bit_One | High_Seven;
 
 			Output_Length++;
 		}
 
-		if (High_Seven ||
-			Middle_Seven)
+
+
+
+		if ((  High_Seven != 0) ||
+			(Middle_Seven != 0))
 		{
-			*(Sueuf_Output_Buffer + Output_Length++) = 0x80 | Middle_Seven;
+			*(Sueuf_Output_Buffer + Output_Length) = Sueuf::Byte::Highest_Bit_One | Middle_Seven;
+
+			Output_Length++;
 		}
 
-		*(Sueuf_Output_Buffer + Output_Length++) = Low_Seven;
+
+
+
+		*(Sueuf_Output_Buffer + Output_Length) = Low_Seven;
+
+		Output_Length++;
 	}
 
 
 
 
 	// Place null-termination of Sueuf string
+
 	Sueuf_Output_Buffer[Output_Length] = 0;
 
 
