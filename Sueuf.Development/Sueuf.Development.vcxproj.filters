@@ -112,22 +112,7 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="units\strings.amd64\memcpy.wrapped.asm">
-      <Filter>units\strings.amd64</Filter>
-    </MASM>
     <MASM Include="units\strings.amd64\memory.search.asm">
-      <Filter>units\strings.amd64</Filter>
-    </MASM>
-    <MASM Include="units\strings.amd64\memset.wrapped.asm">
-      <Filter>units\strings.amd64</Filter>
-    </MASM>
-    <MASM Include="units\strings.amd64\swap16.asm">
-      <Filter>units\strings.amd64</Filter>
-    </MASM>
-    <MASM Include="units\strings.amd64\swap32.asm">
-      <Filter>units\strings.amd64</Filter>
-    </MASM>
-    <MASM Include="units\strings.amd64\swap64.asm">
       <Filter>units\strings.amd64</Filter>
     </MASM>
     <MASM Include="units\Sueuf.amd64\Sueuf_Length_In_Bytes.asm">
@@ -142,10 +127,5 @@
     <MASM Include="Sueuf_Test\Sueuf.amd64\Sueuf_Length_In_Symbols_amd64.asm">
       <Filter>Sueuf_Test\Sueuf.amd64</Filter>
     </MASM>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="units\strings.amd64\strings.inc">
-      <Filter>units\strings.amd64</Filter>
-    </None>
   </ItemGroup>
 </Project>

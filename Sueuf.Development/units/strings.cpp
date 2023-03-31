@@ -434,7 +434,7 @@ char_append(char * destination, const uint destination_buffer_length, const char
 
 #if defined(_M_AMD64)
 
-	/* Realization in assembler module */
+	/* Realization in separate assembler module */
 
 #else
 
