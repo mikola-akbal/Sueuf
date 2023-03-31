@@ -5,7 +5,7 @@
 
 #include "errors.h"
 #include "strings.h"
-#include "sueuf.h"
+#include "Sueuf.h"
 
 
 
@@ -23,7 +23,7 @@ namespace Sueuf
 		/// <summary>
 		/// Bits of payload in Sueuf byte
 		/// </summary>
-		static const uint8 Bits_Of_Payload = 7;
+		static readonly uint8 Bits_Of_Payload = 7;
 
 
 
@@ -31,7 +31,7 @@ namespace Sueuf
 		/// <summary>
 		/// Sueuf byte payload mask - low 7 bits of byte is payload
 		/// </summary>
-		static const uint8 Payload_Mask = 0x7F;
+		static readonly uint8 Payload_Mask = 0x7F;
 
 
 
@@ -40,7 +40,7 @@ namespace Sueuf
 		/// Returns  true, if highest bit of Sueuf byte is zero.
 		/// Returns false, if highest bit of Sueuf byte is one.
 		/// </summary>
-		inlay bool Highest_Bit_Is_Zero(byte Byte)
+		inlay bool Highest_Bit_Is_Zero(readonly byte Byte)
 		{
 			return (((Byte) & 0x80) == 0);
 		}
@@ -52,7 +52,7 @@ namespace Sueuf
 		/// Returns  true, if highest bit of Sueuf byte is one.
 		/// Returns false, if highest bit of Sueuf byte is zero.
 		/// </summary>
-		inlay bool Highest_Bit_Is_One(byte Byte)
+		inlay bool Highest_Bit_Is_One(readonly byte Byte)
 		{
 			return (((Byte) & 0x80) != 0);
 		}
@@ -104,7 +104,7 @@ namespace Utf_16
 		/// Surrogate pair contains code that is offset from this value.
 		/// Codes lower this value are represented by single UTF-16 symbol.
 		/// There is no sense to keep this offset in surrogate pair - it takes bit place.
-		/// <remarks>
+		/// </remarks>
 		static readonly uint32 Code_Offset = 0x10000;
 
 
@@ -186,7 +186,7 @@ namespace Utf_16
 
 extern "C"
 uint
-Sueuf_Length_In_Bytes(readonly byte * Sueuf_String)
+Sueuf_Length_In_Bytes(readonly byte * readonly Sueuf_String)
 {
 	readonly byte * Current_Pointer = Sueuf_String;
 
@@ -231,7 +231,7 @@ Sueuf_Length_In_Bytes(readonly byte * Sueuf_String)
 			// previous byte is last byte of multibyte symbol sequence.
 			// That means current zero byte is null-terminating character.
 
-			if (Highest_Bit_Of_The_Byte_Is_Zero(Previous_Byte))
+			if (Sueuf::Byte::Highest_Bit_Is_Zero(Previous_Byte))
 			{
 				break;
 			}
@@ -262,9 +262,9 @@ Sueuf_Length_In_Bytes(readonly byte * Sueuf_String)
 /// </remarks>
 extern "C"
 uint
-Sueuf_Length_In_Symbols(readonly byte * Sueuf_String)
+Sueuf_Length_In_Symbols(readonly byte * readonly Sueuf_String)
 {
-	uint Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
+	readonly uint Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
 
 
 
@@ -279,7 +279,7 @@ Sueuf_Length_In_Symbols(readonly byte * Sueuf_String)
 
 	for (uint Index = 0; Index < Length_In_Bytes; Index++)
 	{
-		if (Highest_Bit_Of_The_Byte_Is_One(Sueuf_String[Index]))
+		if (Sueuf::Byte::Highest_Bit_Is_One(Sueuf_String[Index]))
 		{
 			Non_Last_Byte_Counter++;
 		}
@@ -297,7 +297,7 @@ Sueuf_Length_In_Symbols(readonly byte * Sueuf_String)
 
 
 bool
-Convert_Sueuf_To_Utf_16_Le(readonly byte * Input_Sueuf_String, wchar_t * Output_Buffer, readonly uint Output_Buffer_Length)
+Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wchar_t * readonly Output_Buffer, readonly uint Output_Buffer_Length)
 {
 	if (Output_Buffer_Length == 0)
 	{
@@ -317,7 +317,7 @@ Convert_Sueuf_To_Utf_16_Le(readonly byte * Input_Sueuf_String, wchar_t * Output_
 	/// <summary>
 	/// Input length in bytes
 	/// </summary>
-	uint Input_Sueuf_String_Length_In_Bytes = Sueuf_Length_In_Bytes(Input_Sueuf_String);
+	readonly uint Input_Sueuf_String_Length_In_Bytes = Sueuf_Length_In_Bytes(Input_Sueuf_String);
 
 
 
@@ -366,7 +366,7 @@ Convert_Sueuf_To_Utf_16_Le(readonly byte * Input_Sueuf_String, wchar_t * Output_
 		/// <summary>
 		/// Sueuf symbol multibyte sequence length
 		/// </summary>
-		uint Symbol_Sequence_Length = Last_Byte_Index - Input_Byte_Index + 1;
+		readonly uint Symbol_Sequence_Length = Last_Byte_Index - Input_Byte_Index + 1;
 
 
 
@@ -532,7 +532,7 @@ Convert_Sueuf_To_Utf_16_Le(readonly byte * Input_Sueuf_String, wchar_t * Output_
 
 
 bool
-Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Output_Buffer, readonly uint Output_Buffer_Length)
+Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * readonly Input_String, byte * readonly Sueuf_Output_Buffer, readonly uint Output_Buffer_Length)
 {
 	if (Output_Buffer_Length == 0)
 	{
@@ -552,7 +552,7 @@ Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Output_
 	/// <summary>
 	/// Input string length in wchar_t symbols
 	/// </summary>
-	uint Input_String_Length_In_Wchar_T_Symbols = wcslen(Input_String);
+	readonly uint Input_String_Length_In_Wchar_T_Symbols = wcslen(Input_String);
 
 
 
@@ -567,7 +567,7 @@ Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Output_
 
 	for (uint Wchar_T_Symbol_Index = 0; Wchar_T_Symbol_Index < Input_String_Length_In_Wchar_T_Symbols; Wchar_T_Symbol_Index++)
 	{
-		wchar_t Current_Wchar_T_Symbol = Input_String[Wchar_T_Symbol_Index];
+		readonly wchar_t Current_Wchar_T_Symbol = Input_String[Wchar_T_Symbol_Index];
 
 
 
@@ -585,7 +585,7 @@ Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Output_
 		{
 			// High symbol comes first
 
-			uint16 High_Symbol = Current_Wchar_T_Symbol;
+			readonly uint16 High_Symbol = Current_Wchar_T_Symbol;
 
 			if (!(High_Symbol >= Utf_16::Surrogate_Pair::Symbol::High::Diapason_Begin &&
 				  High_Symbol <= Utf_16::Surrogate_Pair::Symbol::High::Diapason_End))
@@ -616,7 +616,7 @@ Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Output_
 
 
 
-			uint16 Low_Symbol = Input_String[Wchar_T_Symbol_Index + 1];
+			readonly uint16 Low_Symbol = Input_String[Wchar_T_Symbol_Index + 1];
 
 			if (!(Low_Symbol >= Utf_16::Surrogate_Pair::Symbol::Low::Diapason_Begin &&
 				  Low_Symbol <= Utf_16::Surrogate_Pair::Symbol::Low::Diapason_End))
@@ -722,13 +722,16 @@ Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Output_
 
 
 proc
-Normalize_Char_To_Sueuf(char * String)
+Normalize_Char_To_Sueuf(char * readonly String)
 {
 	uint Index = 0;
 
-	while (String[Index])
+	while (String[Index] != 0)
 	{
 		String[Index] &= Sueuf::Byte::Payload_Mask;
+
+
+
 
 		// For avoiding string break in case of symbol 0x80 - replace it with space
 
@@ -736,6 +739,9 @@ Normalize_Char_To_Sueuf(char * String)
 		{
 			String[Index] = ' ';
 		}
+
+
+
 
 		Index++;
 	}
@@ -745,9 +751,9 @@ Normalize_Char_To_Sueuf(char * String)
 
 
 bool
-Sueuf_Append(byte * Sueuf_Destination, readonly uint Destination_Buffer_Length, readonly byte * Sueuf_Append)
+Sueuf_Append(byte * readonly Sueuf_Destination, readonly uint Destination_Buffer_Length, readonly byte * readonly Sueuf_Append)
 {
-	uint Destination_Length = Sueuf_Length_In_Bytes(Sueuf_Destination);
+	readonly uint Destination_Length = Sueuf_Length_In_Bytes(Sueuf_Destination);
 
 	if (Destination_Length >= Destination_Buffer_Length)
 	{
@@ -759,7 +765,7 @@ Sueuf_Append(byte * Sueuf_Destination, readonly uint Destination_Buffer_Length, 
 
 
 
-	uint Append_Length = Sueuf_Length_In_Bytes(Sueuf_Append);
+	readonly uint Append_Length = Sueuf_Length_In_Bytes(Sueuf_Append);
 
 
 
@@ -803,11 +809,11 @@ Sueuf_Append(byte * Sueuf_Destination, readonly uint Destination_Buffer_Length, 
 
 
 byte *
-Sueuf_Search(readonly byte * Sueuf_String, readonly byte * Sueuf_Search)
+Sueuf_Search(readonly byte * readonly Sueuf_String, readonly byte * readonly Sueuf_Search)
 {
-	uint String_Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
+	readonly uint String_Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_String);
 
-	uint Search_Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_Search);
+	readonly uint Search_Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_Search);
 
 
 

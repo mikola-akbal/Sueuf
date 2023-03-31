@@ -60,7 +60,7 @@
 /// Sueuf_String must point on first byte of symbol sequence,
 /// or else algorithm can return wrong value.
 /// </remarks>
-extern "C" uint Sueuf_Length_In_Bytes(readonly byte * Sueuf_String);
+extern "C" uint Sueuf_Length_In_Bytes(readonly byte * readonly Sueuf_String);
 
 
 
@@ -73,7 +73,7 @@ extern "C" uint Sueuf_Length_In_Bytes(readonly byte * Sueuf_String);
 /// Sueuf_String must point on first byte of symbol sequence,
 /// or else algorithm can return wrong value.
 /// </remarks>
-extern "C" uint Sueuf_Length_In_Symbols(readonly byte * Sueuf_String);
+extern "C" uint Sueuf_Length_In_Symbols(readonly byte * readonly Sueuf_String);
 
 
 
@@ -89,7 +89,7 @@ extern "C" uint Sueuf_Length_In_Symbols(readonly byte * Sueuf_String);
 /// 
 /// Always (if Output_Buffer_Length > 0) null-terminates output string.
 /// </summary>
-bool Convert_Sueuf_To_Utf_16_Le(readonly byte * Input_Sueuf_String, wchar_t * Output_Buffer, readonly uint Output_Buffer_Length);
+bool Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wchar_t * readonly Output_Buffer, readonly uint Output_Buffer_Length);
 
 
 
@@ -105,7 +105,7 @@ bool Convert_Sueuf_To_Utf_16_Le(readonly byte * Input_Sueuf_String, wchar_t * Ou
 /// 
 /// Always (if Output_Buffer_Length > 0) null-terminates output string.
 /// </summary>
-bool Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Output_Buffer, readonly uint Output_Buffer_Length);
+bool Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * readonly Input_String, byte * readonly Sueuf_Output_Buffer, readonly uint Output_Buffer_Length);
 
 
 
@@ -120,7 +120,7 @@ bool Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * Input_String, byte * Sueuf_Ou
 /// 
 /// Uncorrect symbol 0x80 is replaced by space - for avoiding string breaking.
 /// </summary>
-proc Normalize_Char_To_Sueuf(char * String);
+proc Normalize_Char_To_Sueuf(char * readonly String);
 
 
 
@@ -136,7 +136,7 @@ proc Normalize_Char_To_Sueuf(char * String);
 /// 
 /// Always null-terminates string (if Sueuf_Length_In_Bytes(Sueuf_Destination) < Destination_Buffer_Length).
 /// </summary>
-bool Sueuf_Append(byte * Sueuf_Destination, readonly uint Destination_Buffer_Length, readonly byte * Sueuf_Append);
+bool Sueuf_Append(byte * readonly Sueuf_Destination, readonly uint Destination_Buffer_Length, readonly byte * readonly Sueuf_Append);
 
 
 
@@ -149,4 +149,4 @@ bool Sueuf_Append(byte * Sueuf_Destination, readonly uint Destination_Buffer_Len
 /// Search respects multibyte symbol sequence wholeness -
 /// symbols are not breaked, search gives pointers only to first byte of multibyte sequence.
 /// </summary>
-byte * Sueuf_Search(readonly byte * Sueuf_String, readonly byte * Sueuf_Search);
+byte * Sueuf_Search(readonly byte * readonly Sueuf_String, readonly byte * readonly Sueuf_Search);

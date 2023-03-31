@@ -6,7 +6,7 @@ _DATA ENDS
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; extern "C" uint Sueuf_Length_In_Bytes(readonly byte * Sueuf_String);
+; extern "C" uint Sueuf_Length_In_Bytes(readonly byte * readonly Sueuf_String);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 	PUBLIC Sueuf_Length_In_Bytes
 	Sueuf_Length_In_Bytes PROC

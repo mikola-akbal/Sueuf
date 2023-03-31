@@ -9,7 +9,7 @@ _DATA ENDS
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; extern "C" uint Sueuf_Length_In_Symbols(readonly byte * Sueuf_String);
+; extern "C" uint Sueuf_Length_In_Symbols(readonly byte * readonly Sueuf_String);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 	PUBLIC Sueuf_Length_In_Symbols
 	Sueuf_Length_In_Symbols PROC
