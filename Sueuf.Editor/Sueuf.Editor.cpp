@@ -1,16 +1,16 @@
 #include "stdafx.h"
 #include "Sueuf.Editor.h"
 
-#include "..\common\generic.h"
-#include "..\units\files\files.h"
-#include "..\units\memory\memory.h"
-#include "..\units\sueuf\sueuf.h"
-#include "..\units\errors\errors.h"
-#include "..\units\executable\executable.h"
-#include "..\units\crt\crt.h"
-#include "..\units\ini\ini.h"
-#include "..\units\strings\strings.h"
-#include "..\units\window.functions\window.functions.h"
+#include "Units\generic.h"
+#include "Units\files.h"
+#include "Units\memory.h"
+#include "Units\Sueuf.h"
+#include "Units\errors.h"
+#include "Units\executable.h"
+#include "Units\crt.h"
+#include "Units\ini.h"
+#include "Units\strings.h"
+#include "Units\window.functions.h"
 
 static
 HINSTANCE
@@ -40,12 +40,22 @@ ini_file_name = null;
 
 static
 bool
-initialize(){
+initialize()
+{
 	crt_initialize();
 
-	errors_initialize();
-	if(!executable_initialize()) return false;
-	windows_initialize();
+
+
+
+	executable * executable = executable_get();
+
+	if (executable == null)
+	{
+		return false;
+	}
+
+
+
 
 	path_buffer = (wchar_t *)memory_allocate(path_buffer_length * sizeof(wchar_t));
 	if(!path_buffer){
@@ -80,9 +90,6 @@ proc
 release(){
 	memory_free(path_buffer);
 	memory_free(ini_file_name);
-
-	executable_release();
-	errors_release();
 }
 
 static
@@ -142,11 +149,15 @@ update_title(){
 	memory_free(buffer);
 }
 
+
+
+
 static
 proc
-load(){
+load()
+{
 	file_handle file = null;
-	sueuf * sueuf_buffer = null;
+	byte * sueuf_buffer = null;
 	wchar_t * wchar_t_buffer = null;
 
 	do {
@@ -164,7 +175,7 @@ load(){
 
 		uint32 length = (uint32)length64;
 
-		sueuf_buffer = (sueuf *)memory_allocate(length + 2 * sizeof(byte)); /* Additional space for terminating null characters */
+		sueuf_buffer = (byte *)memory_allocate(length + 2 * sizeof(byte)); /* Additional space for terminating null characters */
 		if(!sueuf_buffer){
 			error("load() - error in memory_allocate() - 1");
 			break;
@@ -185,15 +196,15 @@ load(){
 		*((byte *)sueuf_buffer + length + 0) = 0;
 		*((byte *)sueuf_buffer + length + 1) = 0;
 
-		uint wchar_t_buffer_length = sueuf_length_in_symbols(sueuf_buffer) * 2 + 1;
+		uint wchar_t_buffer_length = Sueuf_Length_In_Symbols(sueuf_buffer) * 2 + 1;
 		wchar_t_buffer = (wchar_t *)memory_allocate(wchar_t_buffer_length * sizeof(wchar_t));
 		if(!wchar_t_buffer){
 			error("load() - error in memory_allocate() - 2");
 			break;
 		}
 
-		if(!convert_sueuf_to_utf_16_le(sueuf_buffer, wchar_t_buffer, wchar_t_buffer_length)){
-			error("load() - error in convert_sueuf_to_utf_16_le()");
+		if(!Convert_Sueuf_To_Utf_16_Le(sueuf_buffer, wchar_t_buffer, wchar_t_buffer_length)){
+			error("load() - error in Convert_Sueuf_To_Utf_16_Le()");
 		}
 
 		SetWindowTextW(content_edit, wchar_t_buffer);
@@ -213,7 +224,7 @@ proc
 save(){
 	file_handle file = null;
 	wchar_t * wchar_t_buffer = null;
-	sueuf * sueuf_buffer = null;
+	byte * sueuf_buffer = null;
 
 	do {
 		file = file_open(path_buffer, access_write, share_none);
@@ -254,17 +265,17 @@ save(){
 		if(count > content_length) count = content_length;
 
 		uint sueuf_buffer_length = (uint)(count * 3);
-		sueuf_buffer = (sueuf *)memory_allocate(sueuf_buffer_length);
+		sueuf_buffer = (byte *)memory_allocate(sueuf_buffer_length);
 		if(!sueuf_buffer){
 			error("save() - error in memory_allocate() - 2");
 			break;
 		}
 
-		if(!convert_utf_16_le_to_sueuf(wchar_t_buffer, sueuf_buffer, sueuf_buffer_length)){
-			error("save() - error in convert_utf_16_le_to_sueuf(wchar_t_buffer, sueuf_buffer, sueuf_buffer_length)");
+		if(!Convert_Utf_16_Le_To_Sueuf(wchar_t_buffer, sueuf_buffer, sueuf_buffer_length)){
+			error("save() - error in Convert_Utf_16_Le_To_Sueuf(wchar_t_buffer, sueuf_buffer, sueuf_buffer_length)");
 		}
 
-		if(!file_write(file, (byte *)sueuf_buffer, (uint32)sueuf_length_in_bytes(sueuf_buffer))){
+		if(!file_write(file, (byte *)sueuf_buffer, (uint32)Sueuf_Length_In_Bytes(sueuf_buffer))){
 			error("save() - error in file_write()");
 			break;
 		}
@@ -399,10 +410,10 @@ window_state_save(){
 		return;
 	}
 
-	if(!ini_write_uint32(ini_file_name, (sueuf *)"last", (sueuf *)"x", rectangle.left)) { error("save_position() - error in ini_write_uint32() - 1"); return; }
-	if(!ini_write_uint32(ini_file_name, (sueuf *)"last", (sueuf *)"y", rectangle.top)) { error("save_position() - error in ini_write_uint32() - 2"); return; }
-	if(!ini_write_uint32(ini_file_name, (sueuf *)"last", (sueuf *)"width", rectangle.right - rectangle.left)) { error("save_position() - error in ini_write_uint32() - 3"); return; }
-	if(!ini_write_uint32(ini_file_name, (sueuf *)"last", (sueuf *)"height", rectangle.bottom - rectangle.top)) { error("save_position() - error in ini_write_uint32() - 4"); return; }
+	if(!ini_write_uint32(ini_file_name, (byte *)"last", (byte *)"x", rectangle.left)) { error("save_position() - error in ini_write_uint32() - 1"); return; }
+	if(!ini_write_uint32(ini_file_name, (byte *)"last", (byte *)"y", rectangle.top)) { error("save_position() - error in ini_write_uint32() - 2"); return; }
+	if(!ini_write_uint32(ini_file_name, (byte *)"last", (byte *)"width", rectangle.right - rectangle.left)) { error("save_position() - error in ini_write_uint32() - 3"); return; }
+	if(!ini_write_uint32(ini_file_name, (byte *)"last", (byte *)"height", rectangle.bottom - rectangle.top)) { error("save_position() - error in ini_write_uint32() - 4"); return; }
 }
 
 /* Restore last window position and size */
@@ -414,10 +425,10 @@ window_state_restore(){
 	uint32 width;
 	uint32 height;
 
-	if(!ini_read_uint32(ini_file_name, (sueuf *)"last", (sueuf *)"x", &x)) x = 0;
-	if(!ini_read_uint32(ini_file_name, (sueuf *)"last", (sueuf *)"y", &y)) y = 0;
-	if(!ini_read_uint32(ini_file_name, (sueuf *)"last", (sueuf *)"width", &width)) width = 0;
-	if(!ini_read_uint32(ini_file_name, (sueuf *)"last", (sueuf *)"height", &height)) height = 0;
+	if(!ini_read_uint32(ini_file_name, (byte *)"last", (byte *)"x", &x)) x = 0;
+	if(!ini_read_uint32(ini_file_name, (byte *)"last", (byte *)"y", &y)) y = 0;
+	if(!ini_read_uint32(ini_file_name, (byte *)"last", (byte *)"width", &width)) width = 0;
+	if(!ini_read_uint32(ini_file_name, (byte *)"last", (byte *)"height", &height)) height = 0;
 
 	if(width && height){
 		if(!window_set_size(main_window, width, height)){

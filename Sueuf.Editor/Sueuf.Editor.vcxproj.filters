@@ -16,6 +16,18 @@
     <Filter Include="Sueuf.Editor">
       <UniqueIdentifier>{75394008-f2d3-4818-badd-93ec6cfee237}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units">
+      <UniqueIdentifier>{df82af1d-9ba2-428b-8b3c-9a0f5753a502}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\Sueuf.amd64">
+      <UniqueIdentifier>{65165c5d-05ae-4b7c-984b-268b3cdf4581}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\strings.amd64">
+      <UniqueIdentifier>{a4a5f32c-e047-4083-bcc3-31734de0127b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\sockets.amd64">
+      <UniqueIdentifier>{f70a1e6a-3cc4-4e9a-bdf0-4ba51c733aca}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h">
@@ -30,6 +42,54 @@
     <ClInclude Include="Sueuf.Editor.h">
       <Filter>Sueuf.Editor</Filter>
     </ClInclude>
+    <ClInclude Include="Units\crt.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\errors.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\executable.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\files.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\generic.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\ini.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\memory.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\mutex.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\strings.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\threads.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\time.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\window.functions.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Sueuf.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\targetver.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\sockets.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\framework.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp">
@@ -37,6 +97,45 @@
     </ClCompile>
     <ClCompile Include="Sueuf.Editor.cpp">
       <Filter>Sueuf.Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\crt.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\errors.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\executable.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\files.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\ini.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\memory.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\mutex.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\strings.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\threads.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\time.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\window.functions.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Sueuf.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\sockets.cpp">
+      <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -53,5 +152,39 @@
     <Manifest Include=".manifest">
       <Filter>Файлы ресурсов</Filter>
     </Manifest>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Bytes.asm">
+      <Filter>Units\Sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Symbols.asm">
+      <Filter>Units\Sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\strings.amd64\memcpy.wrapped.asm">
+      <Filter>Units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\strings.amd64\memory.search.asm">
+      <Filter>Units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\strings.amd64\memset.wrapped.asm">
+      <Filter>Units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\strings.amd64\swap16.asm">
+      <Filter>Units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\strings.amd64\swap32.asm">
+      <Filter>Units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\strings.amd64\swap64.asm">
+      <Filter>Units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\sockets.amd64\socket.swap.handle.asm">
+      <Filter>Units\sockets.amd64</Filter>
+    </MASM>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Units\strings.amd64\strings.inc">
+      <Filter>Units\strings.amd64</Filter>
+    </None>
   </ItemGroup>
 </Project>
