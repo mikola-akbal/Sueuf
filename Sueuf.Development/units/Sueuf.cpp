@@ -783,11 +783,11 @@ Normalize_Char_To_Sueuf(char * readonly String)
 bool
 Sueuf_Append(byte * readonly Sueuf_Destination, readonly uint Destination_Buffer_Length, readonly byte * readonly Sueuf_Append)
 {
-	readonly uint Destination_Length = Sueuf_Length_In_Bytes(Sueuf_Destination);
+	readonly uint Destination_Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_Destination);
 
-	if (Destination_Length >= Destination_Buffer_Length)
+	if (Destination_Length_In_Bytes >= Destination_Buffer_Length)
 	{
-		error("Sueuf_Append() - invalid parameter: Destination_Length >= Destination_Buffer_Length");
+		error("Sueuf_Append() - invalid parameter: Destination_Length_In_Bytes >= Destination_Buffer_Length");
 
 		return false;
 	}
@@ -795,7 +795,7 @@ Sueuf_Append(byte * readonly Sueuf_Destination, readonly uint Destination_Buffer
 
 
 
-	readonly uint Append_Length = Sueuf_Length_In_Bytes(Sueuf_Append);
+	readonly uint Append_Length_In_Bytes = Sueuf_Length_In_Bytes(Sueuf_Append);
 
 
 
@@ -805,11 +805,11 @@ Sueuf_Append(byte * readonly Sueuf_Destination, readonly uint Destination_Buffer
 
 
 
-	uint Copy_Length;
+	uint Copy_Length_In_Bytes;
 
-	if (Destination_Length + Append_Length + 1 <= Destination_Buffer_Length)
+	if (Destination_Length_In_Bytes + Append_Length_In_Bytes + 1 <= Destination_Buffer_Length)
 	{
-		Copy_Length = Append_Length;
+		Copy_Length_In_Bytes = Append_Length_In_Bytes;
 
 		Result = true;
 	}
@@ -817,7 +817,7 @@ Sueuf_Append(byte * readonly Sueuf_Destination, readonly uint Destination_Buffer
 	{
 		error("Sueuf_Append() - destination buffer is too small, append string is truncated");
 
-		Copy_Length = Destination_Buffer_Length - Destination_Length - 1;
+		Copy_Length_In_Bytes = Destination_Buffer_Length - Destination_Length_In_Bytes - 1;
 
 		Result = false;
 	}
@@ -825,9 +825,9 @@ Sueuf_Append(byte * readonly Sueuf_Destination, readonly uint Destination_Buffer
 
 
 
-	memcpy(Sueuf_Destination + Destination_Length, Sueuf_Append, Copy_Length * sizeof(byte));
+	memcpy(Sueuf_Destination + Destination_Length_In_Bytes, Sueuf_Append, Copy_Length_In_Bytes);
 
-	Sueuf_Destination[Destination_Length + Copy_Length] = 0;
+	Sueuf_Destination[Destination_Length_In_Bytes + Copy_Length_In_Bytes] = 0;
 
 
 
