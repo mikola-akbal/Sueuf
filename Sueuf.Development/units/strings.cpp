@@ -432,19 +432,28 @@ char_append(char * destination, const uint destination_buffer_length, const char
 
 
 
-/* Microsoft Visual Studio x86-64 */
 #if defined(_M_AMD64)
+
 	/* Realization in assembler module */
+
 #else
 
 extern "C"
 byte *
-memory_search(const byte * memory, const uint memory_length, const byte * search, const uint search_length)
+memory_search(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length)
 {
-	if(memory_length < search_length) return null;
+	if (memory_length < search_length)
+	{
+		return null;
+	}
+
+
+
 
 	const byte * last = memory + memory_length - search_length;
+
 	uint segments = search_length / sizeof(uint);
+
 	uint residue = search_length % sizeof(uint);
 
 	for (; memory <= last; memory++)

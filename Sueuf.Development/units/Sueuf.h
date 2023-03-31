@@ -89,7 +89,7 @@ extern "C" uint Sueuf_Length_In_Symbols(readonly byte * readonly Sueuf_String);
 /// 
 /// Always (if Output_Buffer_Length > 0) null-terminates output string.
 /// </summary>
-bool Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wchar_t * readonly Output_Buffer, readonly uint Output_Buffer_Length);
+bool Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wchar_t * readonly Output_Wchar_T_Buffer, readonly uint Output_Buffer_Length);
 
 
 
@@ -105,7 +105,7 @@ bool Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wch
 /// 
 /// Always (if Output_Buffer_Length > 0) null-terminates output string.
 /// </summary>
-bool Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * readonly Input_String, byte * readonly Sueuf_Output_Buffer, readonly uint Output_Buffer_Length);
+bool Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * readonly Input_Wchar_T_String, byte * readonly Sueuf_Output_Buffer, readonly uint Output_Buffer_Length);
 
 
 
