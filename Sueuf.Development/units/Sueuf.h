@@ -111,6 +111,22 @@ bool Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * readonly Input_Wchar_T_String
 
 
 /// <summary>
+/// Converts Sueuf string to UTF-8.
+/// 
+/// Output_Buffer_Length - in bytes.
+/// 
+/// If Output_Buffer is not enough, converts much symbols as possible, and returns false.
+/// 
+/// If corrupted Sueuf symbol is found - omits it, on finish returns false.
+/// 
+/// Always (if Output_Buffer_Length > 0) null-terminates output string.
+/// </summary>
+bool Convert_Sueuf_To_Utf_8(readonly byte * readonly Input_Sueuf_String, byte * readonly Output_Utf_8_Buffer, readonly uint Output_Buffer_Length);
+
+
+
+
+/// <summary>
 /// Normalizes char string to Sueuf (clearing bit 7 for all bytes in string).
 /// 
 /// Written correctly char string - with US-ASCII symbols (codes 0x00...0x7F) -
